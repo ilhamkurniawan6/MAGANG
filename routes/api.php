@@ -30,21 +30,6 @@ Route::post('/wablas/webhook', [WablasWebhookController::class, 'handle']);
 Route::post('/waha/webhook', [WablasWebhookController::class, 'handle']);
 Route::post('/n8n/webhook', [WablasWebhookController::class, 'handle']);
 Route::post('/whatsapp/webhook', [WablasWebhookController::class, 'handle']);
-// Perantara Chat Website ke n8n (Anti-CORS)
-Route::post('/chat-web', function (\Illuminate\Http\Request $request) {
-    try {
-        $response = \Illuminate\Support\Facades\Http::timeout(30)->post('http://localhost:5678/webhook/chat-web', [
-            'message' => $request->input('message'),
-            'sessionId' => $request->input('sessionId', 'web-guest'),
-        ]);
-
-        return response()->json($response->json(), $response->status());
-    } catch (\Throwable $e) {
-        return response()->json([
-            'reply' => 'Error koneksi Laravel ke n8n: ' . $e->getMessage()
-        ], 500);
-    }
-});
 
 /*
 |--------------------------------------------------------------------------
@@ -66,7 +51,7 @@ Route::prefix('publik')->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth:sanctum')->group(function () {
-
+    
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
 
@@ -145,3 +130,4 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/peluang-bisnis/{id}/rekomendasi-umkm', [BuyerPeluangBisnisController::class, 'rekomendasiUmkm']);
     });
 });
+
