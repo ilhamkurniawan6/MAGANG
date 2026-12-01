@@ -66,7 +66,11 @@ const auth = {
       console.warn('Logout API error:', e);
     } finally {
       this.clearSession();
+<<<<<<< HEAD
       window.location.href = this.url('login');
+=======
+      window.location.href = this.getRelativePath('login.html');
+>>>>>>> 79e310bdcdcf9cebaf6d622e5125e607ecea415f
     }
   },
 
@@ -82,6 +86,7 @@ const auth = {
    */
   getDashboardUrl(role) {
     const r = (role || (this.getUser()?.role?.nama_role || '')).toLowerCase();
+<<<<<<< HEAD
     if (r === 'admin') return this.url('admin/dashboard');
     if (r === 'umkm') return this.url('umkm/dashboard');
     if (r === 'buyer') return this.url('buyer/dashboard');
@@ -100,6 +105,23 @@ const auth = {
   /** @deprecated pakai url(); dipertahankan agar kode lama tidak patah. */
   getRelativePath(targetFile) {
     return this.url(targetFile);
+=======
+    if (r === 'admin') return this.getRelativePath('admin/dashboard.html');
+    if (r === 'umkm') return this.getRelativePath('umkm/dashboard.html');
+    if (r === 'buyer') return this.getRelativePath('buyer/dashboard.html');
+    return this.getRelativePath('index.html');
+  },
+
+  /**
+   * Helper untuk resolusi relative path yang fleksibel
+   */
+  getRelativePath(targetFile) {
+    const path = window.location.pathname;
+    if (path.includes('/admin/') || path.includes('/umkm/') || path.includes('/buyer/')) {
+      return '../' + targetFile;
+    }
+    return targetFile;
+>>>>>>> 79e310bdcdcf9cebaf6d622e5125e607ecea415f
   },
 
   /**
@@ -107,7 +129,11 @@ const auth = {
    */
   guard(allowedRoles = []) {
     if (!this.isAuthenticated()) {
+<<<<<<< HEAD
       window.location.href = this.url('login');
+=======
+      window.location.href = this.getRelativePath('login.html');
+>>>>>>> 79e310bdcdcf9cebaf6d622e5125e607ecea415f
       return false;
     }
 

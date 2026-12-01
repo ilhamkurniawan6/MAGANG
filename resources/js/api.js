@@ -53,7 +53,11 @@ const api = {
               window.location.pathname.includes('/buyer/')) {
             localStorage.removeItem('kadin_token');
             localStorage.removeItem('kadin_user');
+<<<<<<< HEAD
             window.location.href = '/login';
+=======
+            window.location.href = '/login.html';
+>>>>>>> 79e310bdcdcf9cebaf6d622e5125e607ecea415f
           }
         }
         

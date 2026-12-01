@@ -1,8 +1,31 @@
+<<<<<<< HEAD
 @extends('layouts.dashboard', ['role' => 'umkm', 'active' => 'skor-lestari', 'title' => 'Skor KADIN Lestari'])
 
 @section('title', 'Skor KADIN Lestari - UMKM Hub')
 
 @section('content')
+=======
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skor KADIN Lestari - UMKM Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  @vite(['resources/css/kadin.css', 'resources/js/app.js'])
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <div id="sidebar-container"></div>
+
+    <div class="dashboard-main">
+      <div id="topbar-container"></div>
+
+      <main class="dashboard-content">
+        <div id="alert-container"></div>
+>>>>>>> 79e310bdcdcf9cebaf6d622e5125e607ecea415f
 
         <!-- Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
@@ -189,8 +212,95 @@
             </div>
           </div>
         </div>
+<<<<<<< HEAD
 @endsection
 
 @push('scripts')
   @vite('resources/js/pages/umkm/skor-lestari.js')
 @endpush
+=======
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (!auth.guard(['umkm'])) return;
+
+      document.getElementById('sidebar-container').innerHTML = ui.renderDashboardSidebar('skor-lestari');
+      document.getElementById('topbar-container').innerHTML = ui.renderDashboardTopbar('Skor KADIN Lestari');
+
+      loadSkorLestari();
+
+      // Form Submit
+      document.getElementById('praktikForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('savePraktikBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Menyimpan...';
+
+        const selectedTags = Array.from(document.querySelectorAll('input[name="tags"]:checked')).map(c => c.value);
+
+        try {
+          await api.post('/umkm/praktik-ramah-lingkungan', { tags: selectedTags });
+          ui.showAlert('Praktik ramah lingkungan berhasil disimpan dan Skor Lestari telah diperbarui!', 'success');
+          loadSkorLestari();
+        } catch (err) {
+          console.error('Error save praktik:', err);
+          ui.toast(err.message || 'Gagal menyimpan praktik ramah lingkungan.', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="bi bi-floppy me-1"></i> Simpan Pilihan Praktik Ramah Lingkungan';
+        }
+      });
+    });
+
+    async function loadSkorLestari() {
+      try {
+        const res = await api.get('/umkm/skor-lestari');
+        const d = res.data;
+        const b = d.breakdown;
+
+        document.getElementById('scoreNumber').innerText = d.skor_lestari ?? 0;
+        document.getElementById('scoreLevelBadge').innerHTML = ui.renderLestariBadge(d.level, d.skor_lestari);
+        document.getElementById('headerBadgeLevel').innerHTML = ui.renderLestariBadge(d.level, d.skor_lestari);
+        document.getElementById('calcTime').innerText = `Terakhir dihitung: ${ui.formatDate(d.calculated_at)}`;
+
+        // Breakdown 1
+        document.getElementById('scoreKomp1Text').innerText = `${b.pertumbuhan_usaha.skor_mentah} / 100`;
+        document.getElementById('progressKomp1').style.width = `${b.pertumbuhan_usaha.skor_mentah}%`;
+        document.getElementById('detailKomp1').innerText = b.pertumbuhan_usaha.detail;
+
+        // Breakdown 2
+        document.getElementById('scoreKomp2Text').innerText = `${b.intensitas_pembinaan.skor_mentah} / 100`;
+        document.getElementById('progressKomp2').style.width = `${b.intensitas_pembinaan.skor_mentah}%`;
+        document.getElementById('detailKomp2').innerText = `${b.intensitas_pembinaan.detail} (${b.intensitas_pembinaan.sinyal_admin})`;
+
+        // Breakdown 3
+        document.getElementById('scoreKomp3Text').innerText = `${b.praktik_ramah_lingkungan.skor_mentah} / 100`;
+        document.getElementById('progressKomp3').style.width = `${b.praktik_ramah_lingkungan.skor_mentah}%`;
+        document.getElementById('detailKomp3').innerText = b.praktik_ramah_lingkungan.detail;
+
+        // Checkbox tags
+        const tags = b.praktik_ramah_lingkungan.tags || [];
+        document.querySelectorAll('input[name="tags"]').forEach(chk => {
+          chk.checked = tags.includes(chk.value);
+        });
+
+        // Verification Status Badge
+        const isVerif = b.praktik_ramah_lingkungan.terverifikasi;
+        document.getElementById('verifStatusBadge').innerHTML = isVerif ?
+          '<span class="badge bg-success bg-opacity-10 text-success border border-success"><i class="bi bi-patch-check-fill"></i> Terverifikasi Admin</span>' :
+          '<span class="badge bg-warning bg-opacity-10 text-warning border border-warning"><i class="bi bi-clock"></i> Belum Diverifikasi</span>';
+
+      } catch (err) {
+        console.error('Error load skor lestari:', err);
+        ui.showAlert('Gagal memuat Skor KADIN Lestari.', 'danger');
+      }
+    }
+  </script>
+</body>
+</html>
+>>>>>>> 79e310bdcdcf9cebaf6d622e5125e607ecea415f

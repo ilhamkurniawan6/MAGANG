@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 |
+<<<<<<< HEAD
 | Semua halaman berupa view Blade di resources/views dan memakai URL bersih
 | (tanpa .html). Gunakan route('nama') di Blade, atau '/path' di JavaScript.
 | Autentikasi dilakukan di sisi klien (token Sanctum), lihat resources/js/auth.js.
@@ -59,3 +60,55 @@ Route::get('/{path}.html', function (string $path) {
 
     return redirect($target.($query ? '?'.$query : ''), 301);
 })->where('path', '[A-Za-z0-9\-\/]+');
+=======
+| Setiap halaman berada di resources/views/*.blade.php.
+| Setiap halaman bisa diakses lewat URL bersih (/katalog) maupun URL lama
+| berakhiran .html (/katalog.html), karena link di HTML & JS masih memakai .html.
+|
+*/
+
+Route::get('/', fn () => view('index'));
+
+// uri => nama view
+$halaman = [
+    // Publik
+    'index' => 'index',
+    'katalog' => 'katalog',
+    'login' => 'login',
+    'register-umkm' => 'register-umkm',
+    'program' => 'program',
+    'produk-detail' => 'produk-detail',
+    'umkm-detail' => 'umkm-detail',
+
+    // Admin
+    'admin/dashboard' => 'admin.dashboard',
+    'admin/moderasi-produk' => 'admin.moderasi-produk',
+    'admin/peluang-bisnis' => 'admin.peluang-bisnis',
+    'admin/program' => 'admin.program',
+    'admin/skor-lestari' => 'admin.skor-lestari',
+    'admin/verifikasi-umkm' => 'admin.verifikasi-umkm',
+    'admin/wa-bot-simulator' => 'admin.wa-bot-simulator',
+
+    // Buyer
+    'buyer/dashboard' => 'buyer.dashboard',
+    'buyer/peluang-bisnis' => 'buyer.peluang-bisnis',
+
+    // UMKM
+    'umkm/dashboard' => 'umkm.dashboard',
+    'umkm/produk' => 'umkm.produk',
+    'umkm/profil' => 'umkm.profil',
+    'umkm/program' => 'umkm.program',
+    'umkm/skor-lestari' => 'umkm.skor-lestari',
+    'umkm/peluang-bisnis' => 'umkm.peluang-bisnis',
+];
+
+foreach ($halaman as $uri => $view) {
+    Route::view($uri, $view);
+    Route::view($uri.'.html', $view);
+}
+
+// Pintasan ke dashboard tiap peran
+Route::redirect('/admin', '/admin/dashboard.html');
+Route::redirect('/buyer', '/buyer/dashboard.html');
+Route::redirect('/umkm', '/umkm/dashboard.html');
+>>>>>>> 79e310bdcdcf9cebaf6d622e5125e607ecea415f
