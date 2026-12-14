@@ -4,25 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pendaftaran Mandiri UMKM - KADIN Digital Hub</title>
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
 
-  <!-- Navbar Simple -->
-  <nav class="navbar public-navbar">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-        <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" class="flex-shrink-0" style="width: 42px; height: 42px; object-fit: contain;">
-        <div>
-          <div class="fw-bold text-navy lh-1" style="font-size: 1.15rem; color: var(--kadin-navy);">KADIN DIGITAL HUB</div>
-          <small class="text-secondary" style="font-size: 0.7rem; letter-spacing: 0.05em;">KOTA YOGYAKARTA</small>
-        </div>
-      </a>
-      <a href="/" class="btn btn-sm btn-kadin-outline"><i class="bi bi-arrow-left"></i> Kembali ke Beranda</a>
-    </div>
-  </nav>
+  @include('partials.public-navbar', ['activeNav' => 'register'])
 
   <main class="container my-5">
     <div class="row justify-content-center">
@@ -30,9 +19,7 @@
         
         <div class="card-clean p-4 p-md-5 bg-white">
           <div class="border-bottom pb-3 mb-4">
-            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-light text-navy fw-semibold small mb-2">
-              <i class="bi bi-building-add text-warning"></i> Onboarding Tahap 1
-            </div>
+            <span class="section-kicker d-block">Onboarding Tahap 1</span>
             <h1 class="h3 fw-bold text-navy mb-1">Registrasi Mandiri UMKM Binaan</h1>
             <p class="text-secondary small mb-0">Daftarkan usaha Anda untuk diverifikasi oleh KADIN Kota Yogyakarta dan tampil di etalase resmi.</p>
           </div>
@@ -40,7 +27,7 @@
           <div id="alert-container"></div>
 
           <form id="registerForm">
-            <h5 class="fw-bold text-navy mb-3 fs-6"><i class="bi bi-person-fill text-warning me-1"></i> Data Akun Penanggung Jawab</h5>
+            <h2 class="fw-bold text-navy mb-3 fs-6"><i class="bi bi-person-fill text-gold-accessible me-1" aria-hidden="true"></i> Data Akun Penanggung Jawab</h2>
             
             <div class="row g-3 mb-4">
               <div class="col-md-6">
@@ -61,7 +48,7 @@
               </div>
             </div>
 
-            <h5 class="fw-bold text-navy mb-3 fs-6"><i class="bi bi-shop text-warning me-1"></i> Informasi Legalitas Usaha</h5>
+            <h2 class="fw-bold text-navy mb-3 fs-6"><i class="bi bi-shop text-gold-accessible me-1" aria-hidden="true"></i> Informasi Legalitas Usaha</h2>
             
             <div class="row g-3 mb-4">
               <div class="col-md-6">
@@ -99,7 +86,7 @@
             </div>
 
             <button type="submit" id="submitBtn" class="btn btn-kadin-primary w-100 py-2 fw-bold">
-              Kirim Pendaftaran UMKM <i class="bi bi-arrow-right ms-1"></i>
+              Kirim Pendaftaran UMKM
             </button>
           </form>
 
@@ -114,9 +101,7 @@
     </div>
   </main>
 
-  <footer class="text-center py-3 text-secondary small">
-    &copy; 2026 KADIN Kota Yogyakarta
-  </footer>
+  @include('partials.public-footer')
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
@@ -172,7 +157,7 @@
           }
           ui.showAlert(msg, 'danger');
           btn.disabled = false;
-          btn.innerHTML = 'Kirim Pendaftaran UMKM <i class="bi bi-arrow-right ms-1"></i>';
+          btn.innerHTML = 'Kirim Pendaftaran UMKM';
         }
       });
     });

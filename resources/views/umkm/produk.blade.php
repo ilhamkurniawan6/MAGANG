@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kelola Produk - UMKM KADIN Hub</title>
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
@@ -73,24 +74,24 @@
 
             <div class="row g-3">
               <div class="col-md-8">
-                <label class="form-label small fw-semibold text-secondary">Nama Produk <span class="text-danger">*</span></label>
+                <label for="namaProduk" class="form-label small fw-semibold text-secondary">Nama Produk <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" id="namaProduk" required placeholder="Contoh: Kemeja Batik Tulis Sutra">
               </div>
               <div class="col-md-4">
-                <label class="form-label small fw-semibold text-secondary">Kategori Produk <span class="text-danger">*</span></label>
+                <label for="kategoriProdukId" class="form-label small fw-semibold text-secondary">Kategori Produk <span class="text-danger">*</span></label>
                 <select class="form-select" id="kategoriProdukId" required></select>
               </div>
               <div class="col-md-6">
-                <label class="form-label small fw-semibold text-secondary">Harga Produk (Rp) <span class="text-danger">*</span></label>
+                <label for="hargaProduk" class="form-label small fw-semibold text-secondary">Harga Produk (Rp) <span class="text-danger">*</span></label>
                 <input type="number" class="form-control" id="hargaProduk" required min="0" step="1000" placeholder="Contoh: 150000">
               </div>
               <div class="col-md-6">
-                <label class="form-label small fw-semibold text-secondary">Foto Produk</label>
+                <label for="fotoProduk" class="form-label small fw-semibold text-secondary">Foto Produk</label>
                 <input type="file" class="form-control" id="fotoProduk" accept="image/jpeg,image/png,image/webp">
-                <small class="text-muted" style="font-size: 0.72rem;">Format JPG/PNG/WebP maks. 2MB</small>
+                <small class="text-secondary" style="font-size: 0.72rem;">Format JPG/PNG/WebP maks. 2MB</small>
               </div>
               <div class="col-12">
-                <label class="form-label small fw-semibold text-secondary">Deskripsi Rinci Produk <span class="text-danger">*</span></label>
+                <label for="deskripsiProduk" class="form-label small fw-semibold text-secondary">Deskripsi Rinci Produk <span class="text-danger">*</span></label>
                 <textarea class="form-control" id="deskripsiProduk" rows="4" required placeholder="Jelaskan bahan, ukuran, spesifikasi, dan keunggulan produk..."></textarea>
               </div>
             </div>
@@ -198,39 +199,39 @@
           return;
         }
 
-        tbody.innerHTML = list.map((p, i) => `
+        tbody.innerHTML = list.map((p, i) => {
+          const imgSrc = p.foto_produk ? (p.foto_url || p.foto_produk) : null;
+          return `
           <tr>
-            <td class="fw-semibold text-muted">${i + 1}</td>
+            <td class="fw-semibold text-secondary">${i + 1}</td>
             <td>
               <div class="d-flex align-items-center gap-2">
                 <div class="rounded bg-light d-flex align-items-center justify-content-center overflow-hidden flex-shrink-0" style="width: 48px; height: 48px;">
-                  ${p.foto_produk ? 
-                    `<img src="${p.foto_url || p.foto_produk}" class="w-100 h-100 object-fit-cover">` : 
-                    `<i class="bi bi-image text-muted"></i>`
-                  }
+                  ${ui.renderProductImage(imgSrc, p.nama_produk, { width: 48, height: 48, iconClass: 'bi bi-image text-secondary' })}
                 </div>
                 <div>
-                  <div class="fw-bold text-navy">${p.nama_produk}</div>
-                  <small class="text-muted text-truncate d-block" style="max-width: 200px;">${p.deskripsi || ''}</small>
+                  <div class="fw-bold text-navy">${ui.escapeHtml(p.nama_produk)}</div>
+                  <small class="text-secondary text-truncate d-block" style="max-width: 200px;">${ui.escapeHtml(p.deskripsi || '')}</small>
                 </div>
               </div>
             </td>
-            <td><span class="badge bg-light text-dark border">${p.kategori?.nama_kategori || '-'}</span></td>
+            <td><span class="badge bg-light text-dark border">${ui.escapeHtml(p.kategori?.nama_kategori || '-')}</span></td>
             <td><span class="fw-bold text-navy">${ui.formatRupiah(p.harga)}</span></td>
             <td>${ui.renderBadge(p.status)}</td>
-            <td><small class="text-muted">${ui.formatDate(p.updated_at || p.created_at)}</small></td>
+            <td><small class="text-secondary">${ui.formatDate(p.updated_at || p.created_at)}</small></td>
             <td class="text-end">
               <div class="btn-group">
-                <button class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="editProduk(${p.id})">
-                  <i class="bi bi-pencil-square"></i>
+                <button type="button" class="btn btn-sm btn-outline-secondary py-1 px-2" aria-label="Edit ${ui.escapeHtml(p.nama_produk)}" onclick="editProduk(${p.id})">
+                  <i class="bi bi-pencil-square" aria-hidden="true"></i>
                 </button>
-                <button class="btn btn-sm btn-outline-danger py-1 px-2" onclick="hapusProduk(${p.id})">
-                  <i class="bi bi-trash"></i>
+                <button type="button" class="btn btn-sm btn-outline-danger py-1 px-2" aria-label="Hapus ${ui.escapeHtml(p.nama_produk)}" onclick="hapusProduk(${p.id})">
+                  <i class="bi bi-trash" aria-hidden="true"></i>
                 </button>
               </div>
             </td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
 
       } catch (err) {
         console.error('Error load produk UMKM:', err);

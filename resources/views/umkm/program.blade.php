@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Program & Pembinaan - UMKM Hub KADIN</title>
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
@@ -30,7 +31,6 @@
         <div class="card-clean p-4 mb-4 border-start border-4 border-warning shadow-xs" style="background: linear-gradient(135deg, #ffffff 0%, #fefcf3 100%);">
           <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
             <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-warning text-dark px-2 py-1"><i class="bi bi-stars"></i> Rekomendasi AI</span>
               <h5 class="fw-bold text-navy mb-0" style="font-size: 1rem;">Program yang Paling Relevan Untuk Anda</h5>
             </div>
             <span class="small text-muted" id="aiSkorInfo">Analisis Skor Lestari & Profil Sektor</span>

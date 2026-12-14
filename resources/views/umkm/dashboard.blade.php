@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard UMKM Binaan - KADIN Digital Hub</title>
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
@@ -329,15 +330,16 @@
         // Recent Produk Table
         const pTable = document.getElementById('tableProdukUmkm');
         if (d.recent_produk && d.recent_produk.length > 0) {
-          pTable.innerHTML = d.recent_produk.map(p => `
+          pTable.innerHTML = d.recent_produk.map(p => {
+            const imgSrc = p.foto_produk ? (p.foto_url || p.foto_produk) : null;
+            return `
             <tr>
               <td>
-                ${p.foto_produk ? 
-                  `<img src="${p.foto_url || p.foto_produk}" class="rounded border object-fit-cover" style="width: 44px; height: 44px;" alt="foto">` :
-                  `<div class="rounded bg-light border d-flex align-items-center justify-content-center text-muted" style="width: 44px; height: 44px;"><i class="bi bi-image"></i></div>`
-                }
+                <div class="rounded bg-light border d-flex align-items-center justify-content-center overflow-hidden" style="width: 44px; height: 44px;">
+                  ${ui.renderProductImage(imgSrc, p.nama_produk, { width: 44, height: 44, iconClass: 'bi bi-image text-secondary' })}
+                </div>
               </td>
-              <td class="fw-semibold text-navy">${p.nama_produk}</td>
+              <td class="fw-semibold text-navy">${ui.escapeHtml(p.nama_produk)}</td>
               <td><span class="badge bg-light text-dark border">${p.kategori?.nama_kategori || '-'}</span></td>
               <td class="fw-bold text-navy">${ui.formatRupiah(p.harga)}</td>
               <td>${ui.renderBadge(p.status)}</td>
@@ -345,7 +347,8 @@
                 <a href="/umkm/produk" class="btn btn-sm btn-kadin-outline py-1 px-2" style="font-size: 0.78rem;">Kelola</a>
               </td>
             </tr>
-          `).join('');
+          `;
+          }).join('');
         } else {
           pTable.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada produk yang ditambahkan.</td></tr>';
         }

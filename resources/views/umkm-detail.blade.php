@@ -4,31 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Profil UMKM Binaan - KADIN Digital Hub</title>
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg public-navbar sticky-top">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-        <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" class="flex-shrink-0" style="width: 42px; height: 42px; object-fit: contain;">
-        <div>
-          <div class="fw-bold text-navy lh-1" style="font-size: 1.2rem; color: var(--kadin-navy);">KADIN DIGITAL HUB</div>
-          <small class="text-secondary" style="font-size: 0.72rem; letter-spacing: 0.05em;">KOTA YOGYAKARTA</small>
-        </div>
-      </a>
-      <div class="d-flex align-items-center gap-2 ms-auto">
-        <a href="/katalog" class="btn btn-sm btn-kadin-outline"><i class="bi bi-arrow-left"></i> Katalog Produk</a>
-      </div>
-    </div>
-  </nav>
+  @include('partials.public-navbar', ['activeNav' => 'katalog'])
 
   <!-- Profil UMKM Header -->
   <section class="py-5 bg-light border-bottom">
     <div class="container" id="umkmProfileHeader">
+      <div class="mb-3">
+        <a href="/katalog" class="btn btn-sm btn-kadin-outline"><i class="bi bi-arrow-left" aria-hidden="true"></i> Kembali ke Katalog</a>
+      </div>
       <div class="row align-items-center g-4">
         <div class="col-auto">
           <div class="rounded-4 bg-navy text-white d-flex align-items-center justify-content-center fw-bold fs-1" style="width: 90px; height: 90px; background-color: var(--kadin-navy);" id="umkmLogo">
@@ -38,20 +28,20 @@
         <div class="col">
           <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
             <h1 class="h3 fw-bold text-navy mb-0" id="umkmNamaUsaha">Memuat profil...</h1>
-            <span class="badge-status status-verified"><i class="bi bi-patch-check-fill"></i> Terverifikasi KADIN</span>
+            <span class="badge-status status-verified"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> Terverifikasi KADIN</span>
             <span id="badgeSkorLestari"></span>
           </div>
           <div class="text-secondary small mb-2" id="umkmKategoriDeskripsi">-</div>
           <div class="d-flex flex-wrap gap-2 mb-3" id="tagsRamahLingkungan"></div>
-          <div class="d-flex flex-wrap gap-3 small text-muted">
-            <span><i class="bi bi-geo-alt-fill text-danger me-1"></i> <span id="umkmAlamat">-</span></span>
-            <span><i class="bi bi-telephone-fill text-success me-1"></i> <span id="umkmKontak">-</span></span>
-            <span><i class="bi bi-envelope-fill text-primary me-1"></i> <span id="umkmEmail">-</span></span>
+          <div class="d-flex flex-wrap gap-3 small text-secondary">
+            <span><i class="bi bi-geo-alt-fill text-danger me-1" aria-hidden="true"></i> <span id="umkmAlamat">-</span></span>
+            <span><i class="bi bi-telephone-fill text-success me-1" aria-hidden="true"></i> <span id="umkmKontak">-</span></span>
+            <span><i class="bi bi-envelope-fill text-primary me-1" aria-hidden="true"></i> <span id="umkmEmail">-</span></span>
           </div>
         </div>
         <div class="col-lg-auto">
-          <a href="#" id="waDirectBtn" target="_blank" class="btn btn-success px-4 py-2 d-inline-flex align-items-center gap-2">
-            <i class="bi bi-whatsapp"></i> Hubungi Pemilik Usaha
+          <a href="#" id="waDirectBtn" target="_blank" rel="noopener noreferrer" class="btn btn-success px-4 py-2 d-inline-flex align-items-center gap-2">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i> Hubungi Pemilik Usaha
           </a>
         </div>
       </div>
@@ -65,13 +55,13 @@
         
         <div class="col-lg-4">
           <div class="card-clean p-4 mb-4">
-            <h5 class="fw-bold text-navy mb-3">Tentang Usaha</h5>
+            <h2 class="h5 fw-bold text-navy mb-3">Tentang Usaha</h2>
             <p class="text-secondary small mb-0" id="umkmDeskripsi" style="white-space: pre-line;">-</p>
           </div>
 
           <div class="card-clean p-4 mb-4 border border-warning border-opacity-50">
             <div class="d-flex align-items-center justify-content-between mb-2">
-              <h6 class="fw-bold text-navy mb-0"><i class="bi bi-tree-fill text-success me-1"></i> Skor KADIN Lestari</h6>
+              <h2 class="h6 fw-bold text-navy mb-0"><i class="bi bi-tree-fill text-success me-1" aria-hidden="true"></i> Skor KADIN Lestari</h2>
               <span id="skorAngkaBadge" class="fw-bold text-navy">-</span>
             </div>
             <p class="small text-secondary mb-3">Indeks keberlanjutan berbasis pertumbuhan usaha, intensitas pendampingan kurator, dan praktik ramah lingkungan.</p>
@@ -79,8 +69,8 @@
           </div>
 
           <div class="card-clean p-4 bg-light">
-            <h6 class="fw-bold text-navy mb-2"><i class="bi bi-shield-lock-fill text-warning me-1"></i> Verifikasi KADIN Hub</h6>
-            <p class="small text-muted mb-0">
+            <h2 class="h6 fw-bold text-navy mb-2"><i class="bi bi-shield-lock-fill text-gold-accessible me-1" aria-hidden="true"></i> Verifikasi KADIN Hub</h2>
+            <p class="small text-secondary mb-0">
               Profil ini telah divalidasi keabsahannya oleh KADIN Kota Yogyakarta. Transaksi didukung komunikasi langsung via kontak resmi.
             </p>
           </div>
@@ -88,12 +78,12 @@
 
         <div class="col-lg-8">
           <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="h5 fw-bold text-navy mb-0">Daftar Produk Terkurasi (<span id="produkCount">0</span>)</h4>
+            <h2 class="h5 fw-bold text-navy mb-0">Daftar Produk Terkurasi (<span id="produkCount">0</span>)</h2>
           </div>
 
           <div class="row g-4" id="produkUmkmGrid">
             <div class="col-12 text-center py-5">
-              <div class="spinner-border text-navy" role="status"></div>
+              <div class="spinner-border text-navy" role="status"><span class="visually-hidden">Memuat produk UMKM...</span></div>
             </div>
           </div>
         </div>
@@ -102,11 +92,7 @@
     </div>
   </main>
 
-  <footer class="public-footer">
-    <div class="container text-center small text-light text-opacity-50">
-      &copy; 2026 KADIN Kota Yogyakarta. Hak Cipta Dilindungi.
-    </div>
-  </footer>
+  @include('partials.public-footer')
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
@@ -180,22 +166,21 @@
         document.getElementById('produkCount').innerText = produkList.length;
 
         if (produkList.length === 0) {
-          grid.innerHTML = '<div class="col-12 text-center text-muted py-5 card-clean">Belum ada produk yang disetujui untuk UMKM ini.</div>';
+          grid.innerHTML = '<div class="col-12 text-center text-secondary py-5 card-clean">Belum ada produk yang disetujui untuk UMKM ini.</div>';
           return;
         }
 
-        grid.innerHTML = produkList.map(p => `
+        grid.innerHTML = produkList.map(p => {
+          const imgSrc = p.foto_produk ? (p.foto_url || p.foto_produk) : null;
+          return `
           <div class="col-md-6">
             <div class="card-clean card-interactive h-100 d-flex flex-column overflow-hidden">
               <div class="position-relative bg-light text-center" style="height: 180px; overflow: hidden;">
-                ${p.foto_produk ? 
-                  `<img src="${p.foto_url || p.foto_produk}" class="w-100 h-100 object-fit-cover" alt="${p.nama_produk}">` : 
-                  `<div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted"><i class="bi bi-image fs-1"></i></div>`
-                }
+                ${ui.renderProductImage(imgSrc, p.nama_produk, { width: 400, height: 180 })}
               </div>
               <div class="p-3 d-flex flex-column flex-grow-1">
-                <h6 class="fw-bold text-navy mb-1 text-truncate">${p.nama_produk}</h6>
-                <div class="fw-bold text-warning mb-2">${ui.formatRupiah(p.harga)}</div>
+                <h3 class="h6 fw-bold text-navy mb-1 text-truncate">${ui.escapeHtml(p.nama_produk)}</h3>
+                <div class="fw-bold text-gold-accessible mb-2">${ui.formatRupiah(p.harga)}</div>
                 <div class="mt-auto pt-2 border-top d-flex justify-content-end">
                   <a href="/produk-detail?id=${p.id}" class="btn btn-sm btn-kadin-outline px-3">
                     Detail Produk
@@ -204,10 +189,18 @@
               </div>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
 
       } catch (err) {
         console.error('Error load profil UMKM:', err);
+        document.getElementById('umkmNamaUsaha').innerText = 'Profil UMKM tidak dapat dimuat';
+        document.getElementById('produkUmkmGrid').innerHTML = `
+          <div class="col-12">
+            <div class="alert alert-danger mb-0" role="alert">
+              Gagal memuat profil dan daftar produk UMKM. Pastikan server aktif atau <a href="/katalog" class="alert-link">kembali ke katalog</a>.
+            </div>
+          </div>`;
         ui.toast('Gagal memuat profil UMKM.', 'danger');
       }
     });

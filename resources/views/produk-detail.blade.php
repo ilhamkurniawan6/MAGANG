@@ -4,34 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detail Produk - KADIN Digital Hub</title>
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg public-navbar sticky-top">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-        <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" class="flex-shrink-0" style="width: 42px; height: 42px; object-fit: contain;">
-        <div>
-          <div class="fw-bold text-navy lh-1" style="font-size: 1.2rem; color: var(--kadin-navy);">KADIN DIGITAL HUB</div>
-          <small class="text-secondary" style="font-size: 0.72rem; letter-spacing: 0.05em;">KOTA YOGYAKARTA</small>
-        </div>
-      </a>
-      <div class="d-flex align-items-center gap-2 ms-auto">
-        <a href="/katalog" class="btn btn-sm btn-kadin-outline"><i class="bi bi-arrow-left"></i> Kembali ke Katalog</a>
-      </div>
-    </div>
-  </nav>
+  @include('partials.public-navbar', ['activeNav' => 'katalog'])
 
   <!-- Content -->
   <main class="py-5" id="mainContainer">
     <div class="container">
+      <div class="mb-4">
+        <a href="/katalog" class="btn btn-sm btn-kadin-outline"><i class="bi bi-arrow-left" aria-hidden="true"></i> Kembali ke Katalog</a>
+      </div>
       <div class="row justify-content-center" id="loadingState">
         <div class="col-12 text-center py-5">
-          <div class="spinner-border text-navy" role="status"></div>
+          <div class="spinner-border text-navy" role="status"><span class="visually-hidden">Memuat detail produk...</span></div>
           <div class="text-secondary mt-2">Memuat detail produk...</div>
         </div>
       </div>
@@ -40,9 +30,9 @@
         <!-- Foto Produk -->
         <div class="col-lg-5">
           <div class="card-clean p-2 bg-light text-center overflow-hidden" style="min-height: 380px; display: flex; align-items: center; justify-content: center;">
-            <img id="produkImage" src="" alt="Foto Produk" class="img-fluid rounded" style="max-height: 400px; object-fit: contain;">
-            <div id="noImagePlaceholder" class="text-muted d-none py-5">
-              <i class="bi bi-image fs-1 d-block mb-2"></i>
+            <img id="produkImage" src="" alt="Foto Produk" width="500" height="400" class="img-fluid rounded" style="max-height: 400px; object-fit: contain;" onerror="ui.handleImageError(this)">
+            <div id="noImagePlaceholder" class="text-secondary d-none py-5 flex-column align-items-center justify-content-center" data-img-fallback>
+              <i class="bi bi-image fs-1 d-block mb-2" aria-hidden="true"></i>
               <span>Foto tidak tersedia</span>
             </div>
           </div>
@@ -52,14 +42,14 @@
         <div class="col-lg-7">
           <div class="d-flex align-items-center gap-2 mb-2">
             <span class="badge bg-secondary text-white" id="produkKategori">-</span>
-            <span class="badge-status status-verified"><i class="bi bi-patch-check-fill"></i> Terverifikasi KADIN</span>
+            <span class="badge-status status-verified"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> Terverifikasi KADIN</span>
           </div>
 
           <h1 class="h2 fw-bold text-navy mb-2" id="produkNama">-</h1>
-          <div class="h3 fw-bold text-warning mb-4" id="produkHarga">-</div>
+          <div class="h3 fw-bold text-gold-accessible mb-4" id="produkHarga">-</div>
 
           <div class="card-clean p-3 mb-4 bg-light">
-            <h6 class="fw-bold text-navy mb-2">Deskripsi Produk</h6>
+            <h2 class="h6 fw-bold text-navy mb-2">Deskripsi Produk</h2>
             <p class="text-secondary mb-0" id="produkDeskripsi" style="white-space: pre-line;">-</p>
           </div>
 
@@ -71,14 +61,14 @@
               </div>
               <div class="flex-grow-1">
                 <div class="d-flex align-items-center gap-2 mb-1">
-                  <h5 class="fw-bold text-navy mb-0" id="umkmNamaUsaha">-</h5>
-                  <span class="badge-status status-verified" style="font-size: 0.7rem;"><i class="bi bi-check-circle-fill"></i> Verified</span>
+                  <h2 class="h5 fw-bold text-navy mb-0" id="umkmNamaUsaha">-</h2>
+                  <span class="badge-status status-verified" style="font-size: 0.7rem;"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> Verified</span>
                 </div>
                 <div class="small text-secondary mb-2" id="umkmKategori">-</div>
-                <p class="small text-muted mb-2"><i class="bi bi-geo-alt-fill text-danger me-1"></i> <span id="umkmAlamat">-</span></p>
+                <p class="small text-secondary mb-2"><i class="bi bi-geo-alt-fill text-danger me-1" aria-hidden="true"></i> <span id="umkmAlamat">-</span></p>
                 <div class="d-flex flex-wrap gap-2 pt-2">
-                  <a href="#" id="waButton" target="_blank" class="btn btn-success btn-sm px-3 d-inline-flex align-items-center gap-2">
-                    <i class="bi bi-whatsapp"></i> Hubungi UMKM via WhatsApp
+                  <a href="#" id="waButton" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-sm px-3 d-inline-flex align-items-center gap-2">
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i> Hubungi UMKM via WhatsApp
                   </a>
                   <a href="#" id="umkmDetailLink" class="btn btn-kadin-outline btn-sm px-3">
                     Lihat Profil & Produk Lainnya
@@ -93,11 +83,7 @@
     </div>
   </main>
 
-  <footer class="public-footer mt-auto">
-    <div class="container text-center small text-light text-opacity-50">
-      &copy; 2026 KADIN Kota Yogyakarta. Hak Cipta Dilindungi.
-    </div>
-  </footer>
+  @include('partials.public-footer')
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
@@ -127,11 +113,14 @@
 
         if (p.foto_produk) {
           const img = document.getElementById('produkImage');
+          img.alt = p.nama_produk || 'Foto Produk';
           img.src = p.foto_url || p.foto_produk;
           img.classList.remove('d-none');
         } else {
           document.getElementById('produkImage').classList.add('d-none');
-          document.getElementById('noImagePlaceholder').classList.remove('d-none');
+          const ph = document.getElementById('noImagePlaceholder');
+          ph.classList.remove('d-none');
+          ph.classList.add('d-flex');
         }
 
         // UMKM data

@@ -5,38 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Katalog Produk UMKM - KADIN Digital Hub</title>
   <meta name="description" content="Jelajahi produk-produk unggulan terkurasi dari UMKM Binaan KADIN Kota Yogyakarta.">
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg public-navbar sticky-top">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-        <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" class="flex-shrink-0" style="width: 42px; height: 42px; object-fit: contain;">
-        <div>
-          <div class="fw-bold text-navy lh-1" style="font-size: 1.2rem; color: var(--kadin-navy);">KADIN DIGITAL HUB</div>
-          <small class="text-secondary" style="font-size: 0.72rem; letter-spacing: 0.05em;">KOTA YOGYAKARTA</small>
-        </div>
-      </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarContent">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
-          <li class="nav-item"><a class="nav-link active fw-semibold" href="/katalog">Katalog Produk</a></li>
-          <li class="nav-item"><a class="nav-link" href="/#tentang">Tentang Hub</a></li>
-        </ul>
-        <div class="d-flex align-items-center gap-2" id="authNavButtons">
-          <a href="/login" class="btn btn-kadin-outline btn-sm px-3">Masuk</a>
-          <a href="/register-umkm" class="btn btn-kadin-gold btn-sm px-3">Daftar UMKM</a>
-        </div>
-      </div>
-    </div>
-  </nav>
+  @include('partials.public-navbar', ['activeNav' => 'katalog'])
 
   <!-- Page Header -->
   <header class="py-4 bg-light border-bottom">
@@ -63,26 +39,26 @@
         <!-- Filter Sidebar -->
         <div class="col-lg-3">
           <div class="card-clean p-4 sticky-top" style="top: 90px;">
-            <h5 class="fw-bold mb-3 text-navy">Filter & Pencarian</h5>
+            <h2 class="h5 fw-bold mb-3 text-navy">Filter & Pencarian</h2>
             
             <form id="filterForm">
               <div class="mb-3">
-                <label class="form-label small fw-semibold text-secondary">Cari Produk / Usaha</label>
+                <label for="searchInput" class="form-label small fw-semibold text-secondary">Cari Produk / Usaha</label>
                 <div class="input-group">
-                  <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                  <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-secondary" aria-hidden="true"></i></span>
                   <input type="text" class="form-control border-start-0" id="searchInput" placeholder="Nama produk/usaha...">
                 </div>
               </div>
 
               <div class="mb-3">
-                <label class="form-label small fw-semibold text-secondary">Kategori Produk</label>
+                <label for="kategoriSelect" class="form-label small fw-semibold text-secondary">Kategori Produk</label>
                 <select class="form-select" id="kategoriSelect">
                   <option value="">Semua Kategori</option>
                 </select>
               </div>
 
               <div class="mb-3">
-                <label class="form-label small fw-semibold text-secondary">Urutkan</label>
+                <label for="sortSelect" class="form-label small fw-semibold text-secondary">Urutkan</label>
                 <select class="form-select" id="sortSelect">
                   <option value="terbaru">Terbaru</option>
                   <option value="harga_asc">Harga: Terendah ke Tertinggi</option>
@@ -101,7 +77,7 @@
         <div class="col-lg-9">
           <div class="row g-4" id="produkGrid">
             <div class="col-12 text-center py-5">
-              <div class="spinner-border text-navy" role="status"></div>
+              <div class="spinner-border text-navy" role="status"><span class="visually-hidden">Memuat katalog produk...</span></div>
             </div>
           </div>
 
@@ -113,28 +89,13 @@
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="public-footer">
-    <div class="container text-center small text-light text-opacity-50">
-      &copy; 2026 KADIN Kota Yogyakarta. Hak Cipta Dilindungi.
-    </div>
-  </footer>
+  @include('partials.public-footer')
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     let currentPage = 1;
 
     document.addEventListener('DOMContentLoaded', async () => {
-      if (auth.isAuthenticated()) {
-        const user = auth.getUser();
-        const role = user?.role?.nama_role;
-        document.getElementById('authNavButtons').innerHTML = `
-          <a href="${auth.getDashboardUrl(role)}" class="btn btn-kadin-primary btn-sm px-3 d-flex align-items-center gap-1">
-            <i class="bi bi-speedometer2"></i> Dashboard (${role})
-          </a>
-        `;
-      }
-
       // Pre-fill dari URL params
       const urlParams = new URLSearchParams(window.location.search);
       const initialKategori = urlParams.get('kategori_id') || '';
@@ -213,30 +174,29 @@
           return;
         }
 
-        grid.innerHTML = res.data.map(p => `
+        grid.innerHTML = res.data.map(p => {
+          const imgSrc = p.foto_produk ? (p.foto_url || p.foto_produk) : null;
+          return `
           <div class="col-md-6 col-xl-4">
             <div class="card-clean card-interactive h-100 d-flex flex-column overflow-hidden">
               <div class="position-relative bg-light text-center" style="height: 190px; overflow: hidden;">
-                ${p.foto_produk ? 
-                  `<img src="${p.foto_url || p.foto_produk}" class="w-100 h-100 object-fit-cover" alt="${p.nama_produk}">` : 
-                  `<div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted"><i class="bi bi-image fs-1"></i></div>`
-                }
+                ${ui.renderProductImage(imgSrc, p.nama_produk, { width: 400, height: 190 })}
                 <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75" style="font-size: 0.72rem;">
-                  ${p.kategori?.nama_kategori || 'Umum'}
+                  ${ui.escapeHtml(p.kategori?.nama_kategori || 'Umum')}
                 </span>
               </div>
               <div class="p-3 d-flex flex-column flex-grow-1">
                 <div class="small text-secondary mb-1 d-flex align-items-center gap-1">
-                  <i class="bi bi-shop text-warning"></i>
+                  <i class="bi bi-shop text-gold-accessible" aria-hidden="true"></i>
                   <a href="/umkm-detail?id=${p.umkm?.id}" class="text-secondary text-decoration-none hover-gold">
-                    ${p.umkm?.nama_usaha || 'UMKM Binaan'}
+                    ${ui.escapeHtml(p.umkm?.nama_usaha || 'UMKM Binaan')}
                   </a>
                 </div>
-                <h5 class="fw-bold text-navy mb-2 text-truncate" title="${p.nama_produk}">
-                  <a href="/produk-detail?id=${p.id}" class="text-decoration-none text-navy">${p.nama_produk}</a>
-                </h5>
+                <h3 class="h5 fw-bold text-navy mb-2 text-truncate" title="${ui.escapeHtml(p.nama_produk)}">
+                  <a href="/produk-detail?id=${p.id}" class="text-decoration-none text-navy">${ui.escapeHtml(p.nama_produk)}</a>
+                </h3>
                 <p class="small text-secondary mb-3 text-truncate-2" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 38px;">
-                  ${p.deskripsi || 'Tidak ada deskripsi'}
+                  ${ui.escapeHtml(p.deskripsi || 'Tidak ada deskripsi')}
                 </p>
                 <div class="mt-auto pt-2 d-flex align-items-center justify-content-between border-top">
                   <div>
@@ -244,13 +204,14 @@
                     <span class="fw-bold text-navy" style="font-size: 1.05rem;">${ui.formatRupiah(p.harga)}</span>
                   </div>
                   <a href="/produk-detail?id=${p.id}" class="btn btn-sm btn-kadin-primary px-3">
-                    Detail <i class="bi bi-arrow-right"></i>
+                    Detail <i class="bi bi-arrow-right" aria-hidden="true"></i>
                   </a>
                 </div>
               </div>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
 
         // Render Pagination
         renderPagination(res.meta);

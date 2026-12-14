@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moderasi Produk - Administrator KADIN Hub</title>
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
@@ -24,7 +25,7 @@
             <h1 class="h4 fw-bold text-navy mb-1">Moderasi & Kurasi Produk</h1>
             <p class="text-secondary small mb-0">Pastikan seluruh produk yang tayang di etalase publik memenuhi standar mutu KADIN.</p>
           </div>
-          <div class="btn-group" role="group">
+          <div class="btn-group flex-wrap" role="group" aria-label="Filter status moderasi produk">
             <button type="button" class="btn btn-sm btn-kadin-outline active" data-filter="" onclick="filterStatus('', this)">Semua</button>
             <button type="button" class="btn btn-sm btn-kadin-outline" data-filter="menunggu_moderasi" onclick="filterStatus('menunggu_moderasi', this)">Menunggu Moderasi</button>
             <button type="button" class="btn btn-sm btn-kadin-outline" data-filter="disetujui" onclick="filterStatus('disetujui', this)">Disetujui (Tayang)</button>
@@ -36,13 +37,14 @@
         <div class="card-clean p-3 mb-4 bg-white">
           <div class="row g-2">
             <div class="col-md-8">
+              <label for="searchInput" class="visually-hidden">Cari nama produk atau nama UMKM</label>
               <div class="input-group">
-                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-secondary" aria-hidden="true"></i></span>
                 <input type="text" id="searchInput" class="form-control border-start-0" placeholder="Cari nama produk, nama UMKM...">
               </div>
             </div>
             <div class="col-md-4">
-              <button class="btn btn-kadin-primary w-100" onclick="loadProdukList()">Cari Data</button>
+              <button type="button" class="btn btn-kadin-primary w-100" onclick="loadProdukList()">Cari Data</button>
             </div>
           </div>
         </div>
@@ -151,37 +153,37 @@
           return;
         }
 
-        tbody.innerHTML = list.map((p, i) => `
+        tbody.innerHTML = list.map((p, i) => {
+          const imgSrc = p.foto_produk ? (p.foto_url || p.foto_produk) : null;
+          return `
           <tr>
-            <td class="fw-semibold text-muted">${i + 1}</td>
+            <td class="fw-semibold text-secondary">${i + 1}</td>
             <td>
               <div class="d-flex align-items-center gap-2">
                 <div class="rounded bg-light d-flex align-items-center justify-content-center overflow-hidden flex-shrink-0" style="width: 44px; height: 44px;">
-                  ${p.foto_produk ? 
-                    `<img src="${p.foto_url || p.foto_produk}" class="w-100 h-100 object-fit-cover">` : 
-                    `<i class="bi bi-image text-muted"></i>`
-                  }
+                  ${ui.renderProductImage(imgSrc, p.nama_produk, { width: 44, height: 44, iconClass: 'bi bi-image text-secondary' })}
                 </div>
                 <div>
-                  <div class="fw-bold text-navy">${p.nama_produk}</div>
+                  <div class="fw-bold text-navy">${ui.escapeHtml(p.nama_produk)}</div>
                 </div>
               </div>
             </td>
             <td>
-              <div class="fw-semibold text-navy">${p.umkm?.nama_usaha || '-'}</div>
-              <small class="text-secondary">${p.umkm?.kontak_wa || '-'}</small>
+              <div class="fw-semibold text-navy">${ui.escapeHtml(p.umkm?.nama_usaha || '-')}</div>
+              <small class="text-secondary">${ui.escapeHtml(p.umkm?.kontak_wa || '-')}</small>
             </td>
-            <td><span class="badge bg-light text-dark border">${p.kategori?.nama_kategori || '-'}</span></td>
+            <td><span class="badge bg-light text-dark border">${ui.escapeHtml(p.kategori?.nama_kategori || '-')}</span></td>
             <td><span class="fw-bold text-navy">${ui.formatRupiah(p.harga)}</span></td>
             <td>${ui.renderBadge(p.status)}</td>
-            <td><small class="text-muted">${ui.formatDate(p.created_at)}</small></td>
+            <td><small class="text-secondary">${ui.formatDate(p.created_at)}</small></td>
             <td class="text-end">
-              <button class="btn btn-sm btn-kadin-primary" onclick="bukaModalModerasi(${p.id})">
-                <i class="bi bi-search me-1"></i> Tinjau & Aksi
+              <button type="button" class="btn btn-sm btn-kadin-primary" onclick="bukaModalModerasi(${p.id})">
+                <i class="bi bi-search me-1" aria-hidden="true"></i> Tinjau & Aksi
               </button>
             </td>
           </tr>
-        `).join('');
+        `;
+        }).join('');
 
       } catch (err) {
         console.error('Error load produk admin:', err);
@@ -199,26 +201,32 @@
         const res = await api.get(`/admin/produk/${id}`);
         const p = res.data;
 
+        const modalImgSrc = p.foto_produk ? (p.foto_url || p.foto_produk) : null;
         body.innerHTML = `
           <div class="row g-4">
             <div class="col-md-5">
               <div class="card-clean p-2 bg-light text-center">
-                ${p.foto_produk ? 
-                  `<img src="${p.foto_url || p.foto_produk}" class="img-fluid rounded" style="max-height: 250px; object-fit: contain;">` : 
-                  `<div class="py-5 text-muted"><i class="bi bi-image fs-1 d-block"></i><span>Tidak ada foto</span></div>`
-                }
+                ${ui.renderProductImage(modalImgSrc, p.nama_produk, {
+                  imgClass: 'img-fluid rounded',
+                  imgStyle: 'max-height: 250px; object-fit: contain;',
+                  width: 400,
+                  height: 250,
+                  fallbackClass: 'py-5 text-secondary align-items-center justify-content-center',
+                  iconClass: 'bi bi-image fs-1 d-block',
+                  fallbackLabel: 'Tidak ada foto'
+                })}
               </div>
             </div>
             <div class="col-md-7">
               <div class="mb-2">${ui.renderBadge(p.status)}</div>
-              <h4 class="fw-bold text-navy mb-1">${p.nama_produk}</h4>
-              <div class="h5 fw-bold text-warning mb-3">${ui.formatRupiah(p.harga)}</div>
+              <h4 class="fw-bold text-navy mb-1">${ui.escapeHtml(p.nama_produk)}</h4>
+              <div class="h5 fw-bold text-gold-accessible mb-3">${ui.formatRupiah(p.harga)}</div>
               
-              <div class="small text-secondary mb-1">Kategori: <strong>${p.kategori?.nama_kategori || '-'}</strong></div>
-              <div class="small text-secondary mb-3">UMKM: <strong>${p.umkm?.nama_usaha || '-'}</strong> (${p.umkm?.kontak_wa || '-'})</div>
+              <div class="small text-secondary mb-1">Kategori: <strong>${ui.escapeHtml(p.kategori?.nama_kategori || '-')}</strong></div>
+              <div class="small text-secondary mb-3">UMKM: <strong>${ui.escapeHtml(p.umkm?.nama_usaha || '-')}</strong> (${ui.escapeHtml(p.umkm?.kontak_wa || '-')})</div>
 
-              <label class="small text-secondary fw-semibold">Deskripsi Produk</label>
-              <div class="p-2 bg-light rounded border small" style="white-space: pre-line;">${p.deskripsi || 'Tidak ada deskripsi.'}</div>
+              <div class="small text-secondary fw-semibold mb-1">Deskripsi Produk</div>
+              <div class="p-2 bg-light rounded border small" style="white-space: pre-line;">${ui.escapeHtml(p.deskripsi || 'Tidak ada deskripsi.')}</div>
             </div>
           </div>
         `;

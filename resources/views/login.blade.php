@@ -4,25 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Masuk Sistem - KADIN Digital Hub</title>
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
 </head>
 <body class="bg-light d-flex flex-column min-vh-100">
 
-  <!-- Navbar Simple -->
-  <nav class="navbar public-navbar">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-        <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" class="flex-shrink-0" style="width: 42px; height: 42px; object-fit: contain;">
-        <div>
-          <div class="fw-bold text-navy lh-1" style="font-size: 1.15rem; color: var(--kadin-navy);">KADIN DIGITAL HUB</div>
-          <small class="text-secondary" style="font-size: 0.7rem; letter-spacing: 0.05em;">KOTA YOGYAKARTA</small>
-        </div>
-      </a>
-      <a href="/" class="btn btn-sm btn-kadin-outline"><i class="bi bi-arrow-left"></i> Kembali ke Beranda</a>
-    </div>
-  </nav>
+  @include('partials.public-navbar', ['activeNav' => 'login'])
 
   <main class="container my-auto py-5">
     <div class="row justify-content-center">
@@ -70,12 +59,12 @@
 
           <!-- Quick Fill Demo Accounts -->
           <div class="mt-4 p-3 bg-light rounded-3 border">
-            <div class="small fw-bold text-navy mb-2"><i class="bi bi-lightning-charge-fill text-warning"></i> Akun Uji Coba Demo:</div>
+            <div class="small fw-bold text-navy mb-2"><i class="bi bi-lightning-charge-fill text-gold-accessible" aria-hidden="true"></i> Akun Uji Coba Demo:</div>
             <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.75rem;" onclick="fillLogin('admin@kadin-jogja.id', 'password')">Admin KADIN</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.75rem;" onclick="fillLogin('umkm.batik@example.com', 'password')">UMKM Verified</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.75rem;" onclick="fillLogin('umkm.baru@example.com', 'password')">UMKM Pending</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size: 0.75rem;" onclick="fillLogin('buyer@partner.com', 'password')">Buyer Mitra</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary btn-touch-sm" onclick="fillLogin('admin@kadin-jogja.id', 'password')">Admin KADIN</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary btn-touch-sm" onclick="fillLogin('umkm.batik@example.com', 'password')">UMKM Verified</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary btn-touch-sm" onclick="fillLogin('umkm.baru@example.com', 'password')">UMKM Pending</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary btn-touch-sm" onclick="fillLogin('buyer@partner.com', 'password')">Buyer Mitra</button>
             </div>
           </div>
 
@@ -85,9 +74,7 @@
     </div>
   </main>
 
-  <footer class="text-center py-3 text-secondary small">
-    &copy; 2026 KADIN Kota Yogyakarta
-  </footer>
+  @include('partials.public-footer')
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>

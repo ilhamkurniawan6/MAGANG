@@ -5,6 +5,76 @@
 
 const ui = {
     /**
+     * Escape karakter HTML untuk mencegah XSS pada render dinamis
+     */
+    escapeHtml(str) {
+        return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[ch]);
+    },
+
+    /**
+     * Tangani error muat gambar dengan menampilkan placeholder fallback tanpa ikon pecah
+     */
+    handleImageError(imgEl) {
+        if (!imgEl) return;
+        imgEl.onerror = null;
+        imgEl.classList.add('d-none');
+        const fallback = imgEl.parentElement?.querySelector('[data-img-fallback]');
+        if (fallback) {
+            fallback.classList.remove('d-none');
+            fallback.classList.add('d-flex');
+        }
+    },
+
+    /**
+     * Render markup gambar produk dengan dimensi eksplisit dan fallback onerror seragam
+     */
+    renderProductImage(src, altText = 'Foto produk', {
+        imgClass = 'w-100 h-100 object-fit-cover',
+        imgStyle = '',
+        width = 400,
+        height = 180,
+        fallbackClass = 'w-100 h-100 align-items-center justify-content-center text-secondary',
+        iconClass = 'bi bi-image fs-1',
+        fallbackLabel = ''
+    } = {}) {
+        const safeAlt = this.escapeHtml(altText || 'Foto produk');
+        const labelHtml = fallbackLabel ? `<span class="small mt-1">${this.escapeHtml(fallbackLabel)}</span>` : '';
+        const fallbackInner = `<i class="${iconClass}" aria-hidden="true"></i>${labelHtml}`;
+
+        if (!src) {
+            return `<div class="${fallbackClass} d-flex flex-column" data-img-fallback>${fallbackInner}</div>`;
+        }
+
+        const safeSrc = this.escapeHtml(src);
+        const styleAttr = imgStyle ? ` style="${imgStyle}"` : '';
+        return `<img src="${safeSrc}" alt="${safeAlt}" width="${width}" height="${height}" loading="lazy" decoding="async" class="${imgClass}"${styleAttr} onerror="ui.handleImageError(this)"><div class="${fallbackClass} d-none flex-column" data-img-fallback>${fallbackInner}</div>`;
+    },
+
+    /**
+     * Sinkronkan tombol Masuk / Daftar UMKM pada navbar publik menjadi tombol Dashboard jika sudah login
+     */
+    initPublicNavbar() {
+        const navContainer = document.getElementById('authNavButtons');
+        if (!navContainer || typeof auth === 'undefined' || !auth.isAuthenticated()) return;
+        const user = auth.getUser();
+        const role = user?.role?.nama_role || '';
+        const safeRole = this.escapeHtml(role);
+        const dashUrl = this.escapeHtml(auth.getDashboardUrl(role));
+        const roleLabel = safeRole ? ` (${safeRole})` : '';
+        navContainer.innerHTML = `
+          <a href="${dashUrl}" class="btn btn-kadin-primary btn-sm px-3 d-inline-flex align-items-center gap-1">
+            <i class="bi bi-speedometer2" aria-hidden="true"></i> Dashboard${roleLabel}
+          </a>
+        `;
+    },
+
+    /**
      * Render badge status dengan warna konsisten dan ikon rapi
      */
     renderBadge(status) {
@@ -240,8 +310,8 @@ const ui = {
           <h1 class="h5 mb-0 fw-bold text-navy">${title}</h1>
         </div>
         <div class="d-flex align-items-center gap-2 gap-md-3">
-          <a href="/katalog" target="_blank" class="btn btn-sm btn-kadin-outline d-none d-sm-inline-flex align-items-center gap-1">
-            <i class="bi bi-globe2"></i> <span class="d-none d-md-inline">Katalog Publik</span>
+          <a href="/katalog" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-kadin-outline d-none d-sm-inline-flex align-items-center gap-1">
+            <i class="bi bi-globe2" aria-hidden="true"></i> <span class="d-none d-md-inline">Katalog Publik</span>
           </a>
           <span class="text-muted d-none d-sm-inline">|</span>
           <div class="d-flex align-items-center gap-2">
@@ -355,34 +425,36 @@ window.UI = ui;
 // WIDGET CHATBOT KADIN DIGITAL HUB (N8N + WA)
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
+    ui.initPublicNavbar();
     if (document.getElementById('kadin-chat-widget')) return;
 
     const widgetHTML = `
     <div id="kadin-chat-widget" style="position: fixed; bottom: 24px; right: 24px; z-index: 9999; font-family: system-ui, -apple-system, sans-serif;">
         <div id="kadin-chat-box" style="display: none; width: 350px; height: 450px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.18); flex-direction: column; overflow: hidden; margin-bottom: 12px;">
-            <div style="background: #1e40af; color: #ffffff; padding: 14px 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">
+            <div style="background: #0B2545; color: #ffffff; padding: 14px 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">
                 <div>
                     <div style="font-size: 15px;">Asisten Virtual KADIN</div>
-                    <div style="font-size: 11px; opacity: 0.85;">Online • AI & WhatsApp Hub</div>
+                    <div style="font-size: 11px; color: #CBD5E1;">Online - AI & WhatsApp Hub</div>
                 </div>
-                <button id="kadin-close-btn" style="background: none; border: none; color: white; font-size: 22px; line-height: 1; cursor: pointer;">&times;</button>
+                <button type="button" id="kadin-close-btn" aria-label="Tutup asisten virtual" style="background: none; border: none; color: white; font-size: 22px; line-height: 1; min-width: 44px; min-height: 44px; cursor: pointer;">&times;</button>
             </div>
             <div id="kadin-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; font-size: 14px; line-height: 1.45;">
-                <div style="align-self: flex-start; background: #e2e8f0; color: #1e293b; padding: 10px 13px; border-radius: 14px 14px 14px 2px; max-width: 82%;">
-                    Halo! 👋 Selamat datang di <b>KADIN Digital Hub DIY</b>. Ada yang bisa saya bantu hari ini?
+                <div style="align-self: flex-start; background: #e2e8f0; color: #0F172A; padding: 10px 13px; border-radius: 14px 14px 14px 2px; max-width: 82%;">
+                    Halo! Selamat datang di <b>KADIN Digital Hub DIY</b>. Ada yang bisa saya bantu hari ini?
                 </div>
             </div>
             <div style="display: flex; border-top: 1px solid #e2e8f0; background: #ffffff; padding: 10px;">
-                <input type="text" id="kadin-chat-input" placeholder="Ketik pertanyaan Anda..." style="flex: 1; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font-size: 14px; outline: none;">
-                <button id="kadin-send-btn" style="margin-left: 8px; background: #1e40af; color: white; border: none; border-radius: 10px; padding: 0 16px; font-weight: 600; cursor: pointer;">Kirim</button>
+                <label for="kadin-chat-input" class="visually-hidden">Ketik pertanyaan untuk Asisten Virtual KADIN</label>
+                <input type="text" id="kadin-chat-input" placeholder="Ketik pertanyaan Anda..." style="flex: 1; border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; font-size: 14px;">
+                <button type="button" id="kadin-send-btn" style="margin-left: 8px; background: #0B2545; color: white; border: none; border-radius: 10px; padding: 0 16px; min-height: 44px; font-weight: 600; cursor: pointer;">Kirim</button>
             </div>
         </div>
         <div style="display: flex; gap: 10px; justify-content: flex-end;">
-            <a href="https://wa.me" target="_blank" style="background: #16a34a; color: white; text-decoration: none; border-radius: 50px; padding: 12px 18px; font-weight: 600; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); display: flex; align-items: center; gap: 6px;">
-                Chat WA
+            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" style="background: #15803D; color: white; text-decoration: none; border-radius: 50px; padding: 12px 18px; min-height: 44px; font-weight: 600; font-size: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); display: flex; align-items: center; gap: 6px;">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i> Chat WA
             </a>
-            <button id="kadin-toggle-btn" style="background: #1e40af; color: white; border: none; border-radius: 50px; padding: 12px 20px; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.18);">
-                💬 Tanya Bot
+            <button type="button" id="kadin-toggle-btn" style="background: #0B2545; color: white; border: none; border-radius: 50px; padding: 12px 20px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.18);">
+                <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i> Tanya Bot
             </button>
         </div>
     </div>`;
@@ -399,12 +471,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const input = document.getElementById('kadin-chat-input');
     const messages = document.getElementById('kadin-chat-messages');
 
+    const toggleBtn = document.getElementById('kadin-toggle-btn');
     const toggleChat = () => {
-        box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'flex' : 'none';
+        const isOpen = box.style.display === 'none' || box.style.display === '';
+        box.style.display = isOpen ? 'flex' : 'none';
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        if (isOpen) {
+            input.focus();
+        } else {
+            toggleBtn.focus();
+        }
     };
 
-    document.getElementById('kadin-toggle-btn').addEventListener('click', toggleChat);
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.addEventListener('click', toggleChat);
     document.getElementById('kadin-close-btn').addEventListener('click', toggleChat);
+    box.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && box.style.display === 'flex') {
+            toggleChat();
+        }
+    });
 
     const sendMessage = async () => {
         const text = input.value.trim();

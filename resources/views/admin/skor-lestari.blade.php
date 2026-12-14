@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skor KADIN Lestari & Pendampingan - Admin KADIN</title>
+  @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   @vite(['resources/css/kadin.css', 'resources/js/app.js'])
@@ -54,9 +55,9 @@
             <div class="col-md-4">
               <select class="form-select" id="filterLevel">
                 <option value="">Semua Level Skor</option>
-                <option value="bronze">Bronze (0 - 49) — Butuh Pendampingan</option>
-                <option value="silver">Silver (50 - 79) — Berkembang</option>
-                <option value="gold">Gold (80 - 100) — Unggul & Berkelanjutan</option>
+                <option value="bronze">Bronze (0 - 49): Butuh Pendampingan</option>
+                <option value="silver">Silver (50 - 79): Berkembang</option>
+                <option value="gold">Gold (80 - 100): Unggul & Berkelanjutan</option>
               </select>
             </div>
             <div class="col-md-3 text-end">
