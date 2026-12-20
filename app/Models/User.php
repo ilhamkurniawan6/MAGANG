@@ -39,6 +39,7 @@ class User extends Authenticatable
     {
         return [
             'password' => 'hashed',
+            'wa_verified_at' => 'datetime',
         ];
     }
 
