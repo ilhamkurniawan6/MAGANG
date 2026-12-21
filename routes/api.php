@@ -16,7 +16,9 @@ use App\Http\Controllers\Api\Admin\SkorLestariController as AdminSkorLestariCont
 use App\Http\Controllers\Api\Admin\ProgramController as AdminProgramController;
 use App\Http\Controllers\Api\Admin\PeluangBisnisController as AdminPeluangBisnisController;
 use App\Http\Controllers\Api\Admin\FotoKegiatanController as AdminFotoKegiatanController;
+use App\Http\Controllers\Api\Admin\BuyerController as AdminBuyerController;
 use App\Http\Controllers\Api\Buyer\PeluangBisnisController as BuyerPeluangBisnisController;
+use App\Http\Controllers\Api\Buyer\PasswordSetupController as BuyerPasswordSetupController;
 use App\Http\Controllers\Api\WablasWebhookController;
 
 /*
@@ -26,6 +28,7 @@ use App\Http\Controllers\Api\WablasWebhookController;
 */
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/register-umkm', [AuthController::class, 'registerUmkm']);
+Route::post('/buyer/set-password', [BuyerPasswordSetupController::class, 'update']);
 
 // Fase 3: WhatsApp Bot Webhook (Mendukung WAHA, n8n, Wablas & Simulator)
 Route::post('/wablas/webhook', [WablasWebhookController::class, 'handle']);
@@ -108,6 +111,9 @@ Route::middleware('auth:sanctum')->group(function () {
     |--------------------------------------------------------------------------
     */
     Route::middleware('role:admin')->prefix('admin')->group(function () {
+        Route::get('/buyers', [AdminBuyerController::class, 'index']);
+        Route::post('/buyers', [AdminBuyerController::class, 'store']);
+
         Route::get('/dashboard', [AdminUmkmController::class, 'dashboard']);
         Route::get('/umkm', [AdminUmkmController::class, 'index']);
         Route::get('/umkm/{id}', [AdminUmkmController::class, 'show']);

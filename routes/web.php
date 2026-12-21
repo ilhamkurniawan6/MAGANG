@@ -29,6 +29,7 @@ $halaman = [
 
     // Admin
     'admin/dashboard' => 'admin.dashboard',
+    'admin/buyers' => 'admin.buyers',
     'admin/moderasi-produk' => 'admin.moderasi-produk',
     'admin/peluang-bisnis' => 'admin.peluang-bisnis',
     'admin/program' => 'admin.program',
@@ -61,6 +62,8 @@ foreach ($halaman as $uri => $view) {
         return redirect($query ? "{$target}?{$query}" : $target);
     });
 }
+
+Route::view('/buyer/set-password', 'buyer.set-password')->name('buyer.password.setup');
 
 // Pintasan ke dashboard tiap peran
 Route::redirect('/admin', '/admin/dashboard');

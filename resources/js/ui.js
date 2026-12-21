@@ -206,7 +206,8 @@ const ui = {
                     items: [
                         { key: 'dashboard', label: 'Dashboard', icon: 'bi-grid-1x2-fill', href: '/admin/dashboard' },
                         { key: 'verifikasi-umkm', label: 'Verifikasi UMKM', icon: 'bi-building-check', href: '/admin/verifikasi-umkm' },
-                        { key: 'moderasi-produk', label: 'Moderasi Produk', icon: 'bi-box-seam-fill', href: '/admin/moderasi-produk' }
+                        { key: 'moderasi-produk', label: 'Moderasi Produk', icon: 'bi-box-seam-fill', href: '/admin/moderasi-produk' },
+                        { key: 'buyers', label: 'Akun Buyer', icon: 'bi-person-plus-fill', href: '/admin/buyers' }
                     ]
                 },
                 {
