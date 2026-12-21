@@ -59,7 +59,7 @@ class WablasWebhookTest extends TestCase
         $response->assertStatus(200)
             ->assertJson([
                 'status' => 'unregistered',
-                'reply' => 'Nomor Anda belum terdaftar sebagai UMKM Binaan KADIN.',
+                'reply' => "Halo! Nomor Anda (6289999999999) belum terdaftar sebagai UMKM Binaan di KADIN Hub.\nSilakan daftarkan usaha Anda di portal web terlebih dahulu.",
             ]);
     }
 
