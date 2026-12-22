@@ -137,6 +137,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/program/{id}/peserta/{pesertaId}/kehadiran', [AdminProgramController::class, 'updateKehadiran']);
 
         Route::get('/peluang-bisnis', [AdminPeluangBisnisController::class, 'index']);
+        Route::post('/peluang-bisnis', [AdminPeluangBisnisController::class, 'store']);
+        Route::put('/peluang-bisnis/{id}', [AdminPeluangBisnisController::class, 'update']);
+        Route::delete('/peluang-bisnis/{id}', [AdminPeluangBisnisController::class, 'destroy']);
         Route::post('/peluang-bisnis/{id}/status', [AdminPeluangBisnisController::class, 'updateStatus']);
         Route::get('/peluang-bisnis/{id}/rekomendasi-umkm', [BuyerPeluangBisnisController::class, 'rekomendasiUmkm']);
 

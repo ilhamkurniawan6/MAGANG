@@ -168,6 +168,26 @@ class PeluangBisnisService
     }
 
     /**
+     * Admin: Perbarui data peluang bisnis
+     */
+    public function updatePeluang(int $peluangId, array $data): PeluangBisnis
+    {
+        $peluang = PeluangBisnis::findOrFail($peluangId);
+        $peluang->update($data);
+
+        return $peluang->load(['kategori', 'creator']);
+    }
+
+    /**
+     * Admin: Hapus peluang bisnis beserta minat UMKM terkait
+     */
+    public function deletePeluang(int $peluangId): void
+    {
+        $peluang = PeluangBisnis::findOrFail($peluangId);
+        $peluang->delete();
+    }
+
+    /**
      * Buyer: Lihat daftar UMKM yang berminat pada satu peluang bisnis miliknya
      */
     public function getPeminatPeluang(User $user, int $peluangId): Collection

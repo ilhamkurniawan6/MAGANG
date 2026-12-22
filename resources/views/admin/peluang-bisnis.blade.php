@@ -28,6 +28,9 @@
             <h1 class="h4 fw-bold text-navy mb-1">Pengawasan Peluang Bisnis B2B (RFQ)</h1>
             <p class="text-secondary small mb-0">Pantau seluruh permintaan pengadaan (RFQ) dari mitra Buyer dan respon minat dari UMKM binaan.</p>
           </div>
+          <button type="button" class="btn btn-kadin-gold btn-sm" id="btnTambahPeluang">
+            <i class="bi bi-plus-circle me-1"></i> Buat Peluang Bisnis
+          </button>
         </div>
 
         <div class="alert alert-info d-flex align-items-center gap-3 mb-4 shadow-xs" role="alert">
@@ -92,6 +95,58 @@
     </div>
   </div>
 
+  <!-- Modal Form Peluang Bisnis (Create / Edit) -->
+  <div class="modal fade" id="modalPeluang" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold text-navy" id="modalPeluangTitle">Buat Peluang Bisnis</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <form id="formPeluang">
+          <div class="modal-body p-4">
+            <input type="hidden" id="peluangId">
+            <div class="mb-3">
+              <label for="peluangJudul" class="form-label">Judul Pengadaan <span class="text-danger">*</span></label>
+              <input id="peluangJudul" type="text" class="form-control" maxlength="255" required>
+            </div>
+            <div class="mb-3">
+              <label for="peluangKategori" class="form-label">Kategori Produk <span class="text-danger">*</span></label>
+              <select id="peluangKategori" class="form-select" required>
+                <option value="">Pilih kategori produk</option>
+              </select>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="peluangTargetVolume" class="form-label">Target Volume</label>
+                <input id="peluangTargetVolume" type="text" class="form-control" maxlength="255" placeholder="Contoh: 500 paket total">
+              </div>
+              <div class="col-md-6">
+                <label for="peluangKapasitas" class="form-label">Kapasitas</label>
+                <input id="peluangKapasitas" type="text" class="form-control" maxlength="255" placeholder="Contoh: 50 paket/minggu">
+              </div>
+            </div>
+            <div class="mb-3" id="peluangStatusGroup">
+              <label for="peluangStatus" class="form-label">Status</label>
+              <select id="peluangStatus" class="form-select">
+                <option value="terbuka">Terbuka</option>
+                <option value="ditutup">Ditutup</option>
+              </select>
+            </div>
+            <div>
+              <label for="peluangDeskripsi" class="form-label">Deskripsi Kebutuhan <span class="text-danger">*</span></label>
+              <textarea id="peluangDeskripsi" class="form-control" rows="4" required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-kadin-primary btn-sm" id="btnSubmitPeluang">Simpan Peluang</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Detail Peminat UMKM -->
   <div class="modal fade" id="modalPeminat" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -139,7 +194,23 @@
       document.getElementById('topbar-container').innerHTML = ui.renderDashboardTopbar('Pengawasan Peluang Bisnis B2B');
 
       let allPeluang = [];
+      let kategoriProduk = [];
+      const modalPeluang = new bootstrap.Modal(document.getElementById('modalPeluang'));
       const modalPeminat = new bootstrap.Modal(document.getElementById('modalPeminat'));
+
+      async function loadKategoriProduk() {
+        try {
+          const res = await api.get('/publik/kategori-produk');
+          kategoriProduk = res.data || [];
+          document.getElementById('peluangKategori').innerHTML = `
+            <option value="">Pilih kategori produk</option>
+            ${kategoriProduk.map(kategori => `<option value="${kategori.id}">${ui.escapeHtml(kategori.nama_kategori)}</option>`).join('')}
+          `;
+        } catch (err) {
+          ui.showAlert(err.message || 'Gagal memuat kategori produk', 'danger');
+          document.getElementById('btnTambahPeluang').disabled = true;
+        }
+      }
 
       async function loadPeluang() {
         try {
@@ -182,28 +253,36 @@
           return `
             <tr>
               <td>
-                <div class="fw-bold text-navy">${p.judul}</div>
-                <small class="text-secondary d-block text-truncate" style="max-width: 250px;">${p.deskripsi ? p.deskripsi : '-'}</small>
+                <div class="fw-bold text-navy">${ui.escapeHtml(p.judul)}</div>
+                <small class="text-secondary d-block text-truncate" style="max-width: 250px;">${ui.escapeHtml(p.deskripsi || '-')}</small>
               </td>
               <td>
-                <div class="fw-semibold text-navy">${creatorName}</div>
-                <small class="text-muted">${creator.email || '-'}</small>
+                <div class="fw-semibold text-navy">${ui.escapeHtml(creatorName)}</div>
+                <small class="text-muted">${ui.escapeHtml(creator.email || '-')}</small>
               </td>
-              <td><span class="badge bg-light text-dark border">${p.kategori?.nama_kategori || 'Semua Sektor'}</span></td>
+              <td><span class="badge bg-light text-dark border">${ui.escapeHtml(p.kategori?.nama_kategori || 'Semua Sektor')}</span></td>
               <td>
-                <div class="small fw-bold text-dark">${p.target_volume || '-'}</div>
-                <small class="text-secondary">${p.kapasitas || '-'}</small>
+                <div class="small fw-bold text-dark">${ui.escapeHtml(p.target_volume || '-')}</div>
+                <small class="text-secondary">${ui.escapeHtml(p.kapasitas || '-')}</small>
               </td>
               <td>
-                <button class="btn btn-sm btn-kadin-outline py-1 px-2 btn-view-peminat" data-id="${p.id}" data-judul="${p.judul.replace(/"/g, '&quot;')}" data-buyer="${creatorName.replace(/"/g, '&quot;')}">
+                <button class="btn btn-sm btn-kadin-outline py-1 px-2 btn-view-peminat" data-id="${p.id}">
                   <i class="bi bi-people-fill text-warning me-1"></i> ${peminatCount} UMKM
                 </button>
               </td>
               <td>${ui.renderBadge(p.status)}</td>
               <td class="text-end">
-                <button class="btn btn-sm btn-outline-secondary py-1 px-2 btn-toggle-status" data-id="${p.id}" data-status="${p.status}">
-                  <i class="bi bi-power me-1"></i> ${p.status === 'terbuka' ? 'Tutup' : 'Buka'}
-                </button>
+                <div class="btn-group btn-group-sm">
+                  <button class="btn btn-outline-primary btn-edit-peluang" data-id="${p.id}" title="Edit peluang">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button class="btn btn-outline-danger btn-delete-peluang" data-id="${p.id}" title="Hapus peluang">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                  <button class="btn btn-outline-secondary btn-toggle-status" data-id="${p.id}" data-status="${ui.escapeHtml(p.status)}" title="Ubah status">
+                    <i class="bi bi-power me-1"></i> ${p.status === 'terbuka' ? 'Tutup' : 'Buka'}
+                  </button>
+                </div>
               </td>
             </tr>
           `;
@@ -217,9 +296,48 @@
             if (!item) return;
 
             document.getElementById('detailJudulRfq').innerText = item.judul;
-            document.getElementById('detailBuyerRfq').innerText = `Buyer: ${btn.getAttribute('data-buyer')}`;
+            document.getElementById('detailBuyerRfq').innerText = `Buyer: ${item.creator?.nama || item.creator?.name || 'Mitra Buyer'}`;
             renderPeminatList(item.peminat || []);
             modalPeminat.show();
+          });
+        });
+
+        document.querySelectorAll('.btn-edit-peluang').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = allPeluang.find(p => p.id == btn.getAttribute('data-id'));
+            if (!item) return;
+
+            document.getElementById('modalPeluangTitle').innerText = 'Edit Peluang Bisnis';
+            document.getElementById('peluangId').value = item.id;
+            document.getElementById('peluangJudul').value = item.judul || '';
+            document.getElementById('peluangKategori').value = item.kategori_produk_id || '';
+            document.getElementById('peluangTargetVolume').value = item.target_volume || '';
+            document.getElementById('peluangKapasitas').value = item.kapasitas || '';
+            document.getElementById('peluangStatus').value = item.status;
+            document.getElementById('peluangDeskripsi').value = item.deskripsi || '';
+            document.getElementById('peluangStatusGroup').classList.remove('d-none');
+            modalPeluang.show();
+          });
+        });
+
+        document.querySelectorAll('.btn-delete-peluang').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const item = allPeluang.find(p => p.id == btn.getAttribute('data-id'));
+            if (!item) return;
+
+            if (!(await ui.confirm(`Hapus peluang "${item.judul}"? Semua minat UMKM pada peluang ini juga akan terhapus.`, {
+              title: 'Hapus Peluang Bisnis',
+              confirmText: 'Ya, hapus',
+              variant: 'danger',
+            }))) return;
+
+            try {
+              await api.delete(`/admin/peluang-bisnis/${item.id}`);
+              ui.showAlert('Peluang bisnis berhasil dihapus.', 'success');
+              await loadPeluang();
+            } catch (err) {
+              ui.showAlert(err.message || 'Gagal menghapus peluang bisnis', 'danger');
+            }
           });
         });
 
@@ -256,16 +374,16 @@
           return `
             <tr>
               <td>
-                <div class="fw-bold text-navy">${umkm.nama_usaha || '-'}</div>
-                <small class="text-secondary"><i class="bi bi-person me-1"></i>${umkm.user?.nama || umkm.user?.name || '-'}</small>
+                <div class="fw-bold text-navy">${ui.escapeHtml(umkm.nama_usaha || '-')}</div>
+                <small class="text-secondary"><i class="bi bi-person me-1"></i>${ui.escapeHtml(umkm.user?.nama || umkm.user?.name || '-')}</small>
               </td>
               <td>${levelBadge}</td>
               <td>
                 <a href="https://wa.me/${cleanWa}" target="_blank" class="text-success text-decoration-none fw-semibold small">
-                  <i class="bi bi-whatsapp me-1"></i>${umkm.kontak_wa || '-'}
+                  <i class="bi bi-whatsapp me-1"></i>${ui.escapeHtml(umkm.kontak_wa || '-')}
                 </a>
               </td>
-              <td style="max-width: 200px;"><span class="small text-dark">${m.catatan || '-'}</span></td>
+              <td style="max-width: 200px;"><span class="small text-dark">${ui.escapeHtml(m.catatan || '-')}</span></td>
               <td><small class="text-muted">${ui.formatDate(m.created_at)}</small></td>
             </tr>
           `;
@@ -276,6 +394,53 @@
       document.getElementById('searchInput').addEventListener('input', renderTable);
       document.getElementById('filterStatus').addEventListener('change', renderTable);
 
+      document.getElementById('btnTambahPeluang').addEventListener('click', () => {
+        document.getElementById('modalPeluangTitle').innerText = 'Buat Peluang Bisnis';
+        document.getElementById('peluangId').value = '';
+        document.getElementById('peluangJudul').value = '';
+        document.getElementById('peluangKategori').value = '';
+        document.getElementById('peluangTargetVolume').value = '';
+        document.getElementById('peluangKapasitas').value = '';
+        document.getElementById('peluangStatus').value = 'terbuka';
+        document.getElementById('peluangDeskripsi').value = '';
+        document.getElementById('peluangStatusGroup').classList.add('d-none');
+        modalPeluang.show();
+      });
+
+      document.getElementById('formPeluang').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const id = document.getElementById('peluangId').value;
+        const submitButton = document.getElementById('btnSubmitPeluang');
+        const payload = {
+          kategori_produk_id: document.getElementById('peluangKategori').value,
+          judul: document.getElementById('peluangJudul').value.trim(),
+          deskripsi: document.getElementById('peluangDeskripsi').value.trim(),
+          kapasitas: document.getElementById('peluangKapasitas').value.trim() || null,
+          target_volume: document.getElementById('peluangTargetVolume').value.trim() || null,
+        };
+
+        if (id) payload.status = document.getElementById('peluangStatus').value;
+
+        submitButton.disabled = true;
+        try {
+          if (id) {
+            await api.put(`/admin/peluang-bisnis/${id}`, payload);
+            ui.showAlert('Peluang bisnis berhasil diperbarui.', 'success');
+          } else {
+            await api.post('/admin/peluang-bisnis', payload);
+            ui.showAlert('Peluang bisnis berhasil dibuat.', 'success');
+          }
+          modalPeluang.hide();
+          await loadPeluang();
+        } catch (err) {
+          const message = err.errors ? Object.values(err.errors).flat().join(' ') : err.message;
+          ui.showAlert(message || 'Gagal menyimpan peluang bisnis', 'danger');
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      await loadKategoriProduk();
       await loadPeluang();
     });
   </script>

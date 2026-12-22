@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Jobs\SendWhatsAppNotificationJob;
+use App\Mail\ProductModerationResultMail;
+use App\Mail\UmkmVerificationResultMail;
 use App\Models\KategoriProduk;
 use App\Models\KategoriUmkm;
 use App\Models\Produk;
@@ -12,6 +14,8 @@ use App\Models\User;
 use App\Services\AdminService;
 use App\Services\WablasService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
@@ -64,6 +68,7 @@ class WhatsAppNotificationTest extends TestCase
     public function test_verifikasi_umkm_memicu_notifikasi_wa(): void
     {
         Queue::fake();
+        Mail::fake();
 
         $this->adminService->verifikasiUmkm($this->umkm->id, 'verified');
 
@@ -75,11 +80,19 @@ class WhatsAppNotificationTest extends TestCase
         Queue::assertPushed(SendWhatsAppNotificationJob::class, function ($job) {
             return $job->nomor === $this->umkm->kontak_wa && str_contains($job->pesan, 'DIVERIFIKASI');
         });
+
+        Mail::assertSent(UmkmVerificationResultMail::class, function ($mail) {
+            return $mail->hasTo('notif@umkm.com')
+                && $mail->umkm->is($this->umkm)
+                && $mail->status === 'verified'
+                && str_contains($mail->render(), 'telah berhasil diverifikasi');
+        });
     }
 
     public function test_moderasi_produk_memicu_notifikasi_wa(): void
     {
         Queue::fake();
+        Mail::fake();
 
         $this->adminService->moderasiProduk($this->produk->id, 'disetujui');
 
@@ -90,6 +103,69 @@ class WhatsAppNotificationTest extends TestCase
 
         Queue::assertPushed(SendWhatsAppNotificationJob::class, function ($job) {
             return $job->nomor === $this->umkm->kontak_wa && str_contains($job->pesan, 'DISETUJUI');
+        });
+
+        Mail::assertSent(ProductModerationResultMail::class, function ($mail) {
+            return $mail->hasTo('notif@umkm.com')
+                && $mail->produk->is($this->produk)
+                && $mail->produk->status === 'disetujui'
+                && str_contains($mail->render(), 'kini tayang di Katalog Publik');
+        });
+    }
+
+    public function test_email_dikirim_untuk_verifikasi_ditolak_dan_produk_ditolak(): void
+    {
+        Queue::fake();
+        Mail::fake();
+
+        $this->adminService->verifikasiUmkm($this->umkm->id, 'rejected');
+        $this->adminService->moderasiProduk($this->produk->id, 'ditolak');
+
+        Mail::assertSent(UmkmVerificationResultMail::class, function ($mail) {
+            return $mail->hasTo('notif@umkm.com')
+                && $mail->status === 'rejected'
+                && str_contains($mail->render(), 'belum dapat disetujui');
+        });
+        Mail::assertSent(ProductModerationResultMail::class, function ($mail) {
+            return $mail->hasTo('notif@umkm.com')
+                && $mail->produk->status === 'ditolak'
+                && str_contains($mail->render(), 'belum disetujui');
+        });
+        Queue::assertPushed(SendWhatsAppNotificationJob::class, 2);
+    }
+
+    public function test_kegagalan_email_tidak_menghentikan_notifikasi_whatsapp(): void
+    {
+        Queue::fake();
+        Mail::shouldReceive('to')
+            ->once()
+            ->with('notif@umkm.com')
+            ->andThrow(new \RuntimeException('Mail transport unavailable'));
+
+        $this->adminService->verifikasiUmkm($this->umkm->id, 'verified');
+
+        $this->assertDatabaseHas('umkm', [
+            'id' => $this->umkm->id,
+            'status_verifikasi' => 'verified',
+        ]);
+        Queue::assertPushed(SendWhatsAppNotificationJob::class);
+    }
+
+    public function test_kegagalan_dispatch_whatsapp_tidak_menghentikan_email(): void
+    {
+        Mail::fake();
+        Bus::shouldReceive('dispatch')
+            ->once()
+            ->andThrow(new \RuntimeException('Queue unavailable'));
+
+        $this->adminService->verifikasiUmkm($this->umkm->id, 'verified');
+
+        $this->assertDatabaseHas('umkm', [
+            'id' => $this->umkm->id,
+            'status_verifikasi' => 'verified',
+        ]);
+        Mail::assertSent(UmkmVerificationResultMail::class, function ($mail) {
+            return $mail->hasTo('notif@umkm.com') && $mail->status === 'verified';
         });
     }
 

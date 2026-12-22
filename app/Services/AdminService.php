@@ -4,7 +4,11 @@ namespace App\Services;
 
 use App\Models\Umkm;
 use App\Models\Produk;
+use App\Mail\ProductModerationResultMail;
+use App\Mail\UmkmVerificationResultMail;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class AdminService
 {
@@ -87,7 +91,9 @@ class AdminService
         $umkm->status_verifikasi = $status;
         $umkm->save();
 
-        // Kirim Notifikasi WhatsApp via Queue/Job (Best Effort)
+        $umkm->loadMissing('user');
+
+        // Kirim WhatsApp dan email secara terpisah agar kegagalan satu kanal tidak menghambat kanal lain.
         try {
             if (!empty($umkm->kontak_wa)) {
                 $namaUsaha = $umkm->nama_usaha;
@@ -99,7 +105,15 @@ class AdminService
                 \App\Jobs\SendWhatsAppNotificationJob::dispatch($umkm->kontak_wa, $pesan);
             }
         } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::warning("Gagal dispatch notifikasi WA UMKM ID {$id}: " . $e->getMessage());
+            Log::warning("Gagal dispatch notifikasi WA UMKM ID {$id}: " . $e->getMessage());
+        }
+
+        try {
+            if (!empty($umkm->user?->email)) {
+                Mail::to($umkm->user->email)->send(new UmkmVerificationResultMail($umkm, $status));
+            }
+        } catch (\Throwable $e) {
+            Log::warning("Gagal mengirim notifikasi email verifikasi UMKM ID {$id}: " . $e->getMessage());
         }
 
         return $umkm->load(['user', 'kategori']);
@@ -146,7 +160,9 @@ class AdminService
         $produk->status = $status;
         $produk->save();
 
-        // Kirim Notifikasi WhatsApp ke pemilik produk (Best Effort)
+        $produk->loadMissing('umkm.user');
+
+        // Kirim WhatsApp dan email secara terpisah agar kegagalan satu kanal tidak menghambat kanal lain.
         try {
             if ($produk->umkm && !empty($produk->umkm->kontak_wa)) {
                 $namaProduk = $produk->nama_produk;
@@ -159,7 +175,15 @@ class AdminService
                 \App\Jobs\SendWhatsAppNotificationJob::dispatch($kontak, $pesan);
             }
         } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::warning("Gagal dispatch notifikasi WA Produk ID {$id}: " . $e->getMessage());
+            Log::warning("Gagal dispatch notifikasi WA Produk ID {$id}: " . $e->getMessage());
+        }
+
+        try {
+            if (!empty($produk->umkm?->user?->email)) {
+                Mail::to($produk->umkm->user->email)->send(new ProductModerationResultMail($produk));
+            }
+        } catch (\Throwable $e) {
+            Log::warning("Gagal mengirim notifikasi email moderasi produk ID {$id}: " . $e->getMessage());
         }
 
         return $produk->load(['umkm', 'kategori']);
