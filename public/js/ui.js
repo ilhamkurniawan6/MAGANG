@@ -299,14 +299,14 @@ document.addEventListener('DOMContentLoaded', () => {
         <div id="kadin-chat-box" style="display: none; width: 350px; height: 450px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.18); flex-direction: column; overflow: hidden; margin-bottom: 12px;">
             <div style="background: #1e40af; color: #ffffff; padding: 14px 16px; font-weight: 600; display: flex; justify-content: space-between; align-items: center;">
                 <div>
-                    <div style="font-size: 15px;">Asisten Virtual KADIN</div>
+                    <div style="font-size: 15px;">Asisten Virtual MADIKA</div>
                     <div style="font-size: 11px; opacity: 0.85;">Online • AI & WhatsApp Hub</div>
                 </div>
                 <button id="kadin-close-btn" style="background: none; border: none; color: white; font-size: 22px; line-height: 1; cursor: pointer;">&times;</button>
             </div>
             <div id="kadin-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; font-size: 14px; line-height: 1.45;">
                 <div style="align-self: flex-start; background: #e2e8f0; color: #1e293b; padding: 10px 13px; border-radius: 14px 14px 14px 2px; max-width: 82%;">
-                    Halo! 👋 Selamat datang di <b>KADIN Digital Hub DIY</b>. Ada yang bisa saya bantu hari ini?
+                    Halo! 👋 Selamat datang di <b>MADIKA</b>. Ada yang bisa saya bantu hari ini?
                 </div>
             </div>
             <div style="display: flex; border-top: 1px solid #e2e8f0; background: #ffffff; padding: 10px;">
@@ -365,8 +365,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = await response.json();
             document.getElementById(loadingId).remove();
 
-            const botReply = (data.reply || 'Maaf, bot tidak memberikan respons.').replace(/\n/g, '<br>');
-            messages.innerHTML += `<div style="align-self: flex-start; background: #e2e8f0; color: #1e293b; padding: 10px 13px; border-radius: 14px 14px 14px 2px; max-width: 82%;">${botReply}</div>`;
+            const botReply = (data.reply || 'Maaf, bot tidak memberikan respons.')
+                .replace(/\*/g, '');
+
+            const replyElement = document.createElement('div');
+            replyElement.style.cssText = 'align-self: flex-start; background: #e2e8f0; color: #1e293b; padding: 10px 13px; border-radius: 14px 14px 14px 2px; max-width: 82%; white-space: pre-wrap; overflow-wrap: anywhere;';
+            replyElement.textContent = botReply;
+            messages.appendChild(replyElement);
         } catch (error) {
             document.getElementById(loadingId).remove();
             messages.innerHTML += `<div style="align-self: flex-start; background: #fee2e2; color: #b91c1c; padding: 10px 13px; border-radius: 12px; font-size: 12px;">Gagal terhubung ke n8n. Pastikan workflow n8n sudah di-Publish.</div>`;

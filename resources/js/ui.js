@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div id="kadin-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; font-size: 14px; line-height: 1.45;">
                 <div style="align-self: flex-start; background: #e2e8f0; color: #0F172A; padding: 10px 13px; border-radius: 14px 14px 14px 2px; max-width: 82%;">
-                    Halo! Selamat datang di <b>KADIN Digital Hub DIY</b>. Ada yang bisa saya bantu hari ini?
+                    Halo! Selamat datang di <b>MADIKA CHATBOT</b>. Ada yang bisa saya bantu hari ini?
                 </div>
             </div>
             <div style="display: flex; border-top: 1px solid #e2e8f0; background: #ffffff; padding: 10px;">
