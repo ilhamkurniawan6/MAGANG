@@ -57,6 +57,10 @@ return [
         'api_key' => env('N8N_API_KEY'),
     ],
 
+    'whatsapp_link' => [
+    'token' => env('WHATSAPP_LINK_API_TOKEN'),
+    ],
+
     'wablas' => [
         'token' => env('WABLAS_TOKEN', 'kadin_api_hub'),
         'secret' => env('WABLAS_SECRET', 'qwertyuiop'),

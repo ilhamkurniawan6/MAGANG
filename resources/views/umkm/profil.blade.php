@@ -81,6 +81,57 @@
           </div>
         </div>
 
+<!-- WhatsApp Account Linking -->
+<div class="card-clean p-4 bg-white mt-4">
+    <div class="d-flex align-items-center gap-2 mb-3">
+        <i class="bi bi-whatsapp text-success fs-3"></i>
+        <div>
+            <h5 class="fw-bold text-navy mb-0">Hubungkan WhatsApp</h5>
+            <small class="text-secondary">Hubungkan akun WhatsApp dengan akun UMKM MADIKA.</small>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <span class="text-secondary small">Status koneksi:</span>
+        <span id="waConnectionStatus" class="badge bg-secondary ms-2">
+            Memeriksa...
+        </span>
+    </div>
+
+    <div id="waConnectedInfo" class="alert alert-success d-none">
+        <i class="bi bi-check-circle-fill me-1"></i>
+        WhatsApp sudah terhubung dengan akun Anda.
+    </div>
+
+    <div id="waCodeArea" class="border rounded p-3 d-none">
+        <p class="small text-secondary mb-2">Kode penghubung Anda:</p>
+        <h2 id="waLinkCode" class="fw-bold text-center text-navy letter-spacing-2"></h2>
+        <p id="waCountdown" class="text-center small text-danger mb-3"></p>
+
+        <div class="alert alert-info small mb-0">
+            Kirim pesan berikut ke chatbot WhatsApp MADIKA:
+            <div class="fw-bold mt-2" id="waInstruction"></div>
+        </div>
+    </div>
+
+{{-- #tambahan renaldi --}}
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <button type="button" id="btnGenerateWaCode"
+                class="btn btn-success">
+            <i class="bi bi-link-45deg me-1"></i>
+            Hubungkan WhatsApp
+        </button>
+
+        <button type="button" id="btnCheckWaStatus"
+                class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-clockwise me-1"></i>
+            Periksa Status
+        </button>
+    </div>
+
+    <div id="waLinkError" class="text-danger small mt-2"></div>
+</div>
+
       </main>
     </div>
   </div>
@@ -89,6 +140,113 @@
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       if (!auth.guard(['umkm'])) return;
+
+                //Tambahan Renaldi
+
+        // =====================================
+        // WHATSAPP ACCOUNT LINKING
+        // =====================================
+
+        let waCountdownInterval = null;
+
+        const waStatus = document.getElementById('waConnectionStatus');
+        const waCodeArea = document.getElementById('waCodeArea');
+        const waConnectedInfo = document.getElementById('waConnectedInfo');
+        const waError = document.getElementById('waLinkError');
+        const waGenerateBtn = document.getElementById('btnGenerateWaCode');
+        const waCheckBtn = document.getElementById('btnCheckWaStatus');
+
+        async function checkWhatsAppStatus() {
+            try {
+                const response = await api.get('/me');
+                const user = response.user;
+
+                const connected = !!user?.wa_verified_at;
+
+                waStatus.textContent = connected ? 'Terhubung' : 'Belum Terhubung';
+                waStatus.className = connected
+                    ? 'badge bg-success ms-2'
+                    : 'badge bg-secondary ms-2';
+
+                waConnectedInfo.classList.toggle('d-none', !connected);
+                waGenerateBtn.classList.toggle('d-none', connected);
+
+                if (connected) {
+                    waCodeArea.classList.add('d-none');
+                    clearInterval(waCountdownInterval);
+                }
+
+                return connected;
+            } catch (error) {
+                console.error('Gagal memeriksa status WhatsApp:', error);
+                waStatus.textContent = 'Gagal memeriksa';
+                return false;
+            }
+        }
+
+        function startWaCountdown(seconds) {
+            clearInterval(waCountdownInterval);
+
+            let remaining = seconds;
+
+            function updateCountdown() {
+                const minutes = Math.floor(remaining / 60);
+                const secs = remaining % 60;
+
+                document.getElementById('waCountdown').textContent =
+                    `Kode berlaku ${minutes}:${String(secs).padStart(2, '0')}`;
+
+                if (remaining <= 0) {
+                    clearInterval(waCountdownInterval);
+                    waCodeArea.classList.add('d-none');
+                    waGenerateBtn.disabled = false;
+                    waGenerateBtn.innerHTML = '<i class="bi bi-arrow-clockwise me-1"></i> Buat Kode Baru';
+                    return;
+                }
+
+                remaining--;
+            }
+
+            updateCountdown();
+            waCountdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        waGenerateBtn.addEventListener('click', async () => {
+            waGenerateBtn.disabled = true;
+            waGenerateBtn.textContent = 'Membuat kode...';
+            waError.textContent = '';
+
+            try {
+                const result = await api.post('/whatsapp/link-code');
+
+                document.getElementById('waLinkCode').textContent = result.code;
+                document.getElementById('waInstruction').textContent =
+                    `HUBUNGKAN ${result.code}`;
+
+                waCodeArea.classList.remove('d-none');
+
+                startWaCountdown(result.expires_in || 300);
+
+                waGenerateBtn.textContent = 'Buat Kode Baru';
+                waGenerateBtn.disabled = false;
+
+            } catch (error) {
+                console.error('Gagal memeriksa status WhatsApp:', error);
+                waStatus.textContent = 'Gagal memeriksa';
+                waStatus.className = 'badge bg-danger ms-2';
+                waError.textContent = 'Tidak dapat memeriksa status koneksi WhatsApp.';
+                waGenerateBtn.disabled = true;
+                return false;
+            }
+        });
+
+        waCheckBtn.addEventListener('click', async () => {
+            waCheckBtn.disabled = true;
+            await checkWhatsAppStatus();
+            waCheckBtn.disabled = false;
+        });
+
+        checkWhatsAppStatus();
 
       document.getElementById('sidebar-container').innerHTML = ui.renderDashboardSidebar('profil');
       document.getElementById('topbar-container').innerHTML = ui.renderDashboardTopbar('Profil Usaha');

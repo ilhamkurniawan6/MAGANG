@@ -22,7 +22,7 @@ class AdminSeeder extends Seeder
                 'role_id' => $roleAdmin->id,
                 'nama' => 'Administrator KADIN Hub',
                 'password' => Hash::make('password'),
-                'no_wa' => '081223344556',
+                'no_wa' => '6281223344556',
                 'status' => 'aktif',
             ]
         );

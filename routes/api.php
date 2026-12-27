@@ -21,6 +21,17 @@ use App\Http\Controllers\Api\Buyer\PeluangBisnisController as BuyerPeluangBisnis
 use App\Http\Controllers\Api\Buyer\PasswordSetupController as BuyerPasswordSetupController;
 use App\Http\Controllers\Api\WablasWebhookController;
 
+use App\Http\Controllers\Api\WhatsappLinkController;
+
+use App\Http\Controllers\Api\ChatbotUmkmController;
+
+use App\Http\Controllers\Api\WhatsappProdukController;
+
+Route::post('/chatbot/umkm/register', [
+    ChatbotUmkmController::class,
+    'register'
+]);
+
 /*
 |--------------------------------------------------------------------------
 | 1. Endpoint Autentikasi & Webhook Publik
@@ -35,6 +46,17 @@ Route::post('/wablas/webhook', [WablasWebhookController::class, 'handle']);
 Route::post('/waha/webhook', [WablasWebhookController::class, 'handle']);
 Route::post('/n8n/webhook', [WablasWebhookController::class, 'handle']);
 Route::post('/whatsapp/webhook', [WablasWebhookController::class, 'handle']);
+
+// Verifikasi penghubungan akun dari n8n.
+Route::post('/whatsapp/verify-link', [
+    WhatsappLinkController::class,
+    'verify'
+]);
+
+Route::post('/whatsapp/produk', [
+    WhatsappProdukController::class,
+    'store'
+]);
 
 // Perantara Chat Website ke n8n (Anti-CORS)
 Route::post('/chat-web', function (\Illuminate\Http\Request $request) {
@@ -74,9 +96,13 @@ Route::prefix('publik')->group(function () {
 */
 Route::middleware('auth:sanctum')->group(function () {
 
+    Route::get('/me', [AuthController::class, 'me']);
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
-
+    Route::post('/whatsapp/link-code', [
+        WhatsappLinkController::class,
+        'generate'
+    ]);
     /*
     |--------------------------------------------------------------------------
     | Modul UMKM Hub (Role: umkm)
@@ -165,4 +191,3 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/peluang-bisnis/{id}/rekomendasi-umkm', [BuyerPeluangBisnisController::class, 'rekomendasiUmkm']);
     });
 });
-
