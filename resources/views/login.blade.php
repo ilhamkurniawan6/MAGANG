@@ -16,7 +16,7 @@
   <main class="container my-auto py-5">
     <div class="row justify-content-center">
       <div class="col-md-8 col-lg-5">
-        
+
         <div class="card-clean p-4 p-md-5 bg-white">
           <div class="text-center mb-4">
             <div class="rounded-circle bg-light d-inline-flex p-3 text-navy mb-2" style="color: var(--kadin-navy);">
@@ -57,17 +57,6 @@
             </a>
           </div>
 
-          <!-- Quick Fill Demo Accounts -->
-          <div class="mt-4 p-3 bg-light rounded-3 border">
-            <div class="small fw-bold text-navy mb-2"><i class="bi bi-lightning-charge-fill text-gold-accessible" aria-hidden="true"></i> Akun Uji Coba Demo:</div>
-            <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="btn btn-sm btn-outline-secondary btn-touch-sm" onclick="fillLogin('admin@kadin-jogja.id', 'password')">Admin KADIN</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary btn-touch-sm" onclick="fillLogin('umkm.batik@example.com', 'password')">UMKM Verified</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary btn-touch-sm" onclick="fillLogin('umkm.baru@example.com', 'password')">UMKM Pending</button>
-              <button type="button" class="btn btn-sm btn-outline-secondary btn-touch-sm" onclick="fillLogin('buyer@partner.com', 'password')">Buyer Mitra</button>
-            </div>
-          </div>
-
         </div>
 
       </div>
@@ -78,10 +67,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    function fillLogin(email, password) {
-      document.getElementById('emailInput').value = email;
-      document.getElementById('passwordInput').value = password;
-    }
 
     document.addEventListener('DOMContentLoaded', () => {
       // Jika sudah login, langsung arahkan ke dashboard yang sesuai
@@ -102,7 +87,7 @@
         try {
           const res = await auth.login(email, password);
           ui.showAlert('Login berhasil! Mengalihkan ke dashboard...', 'success');
-          
+
           setTimeout(() => {
             const roleName = res.user?.role?.nama_role;
             window.location.href = auth.getDashboardUrl(roleName);
