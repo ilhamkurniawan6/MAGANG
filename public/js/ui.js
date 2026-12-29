@@ -145,7 +145,7 @@ const ui = {
                         { key: 'skor-lestari', label: 'Skor KADIN Lestari', icon: 'bi-tree-fill', href: basePath + 'admin/skor-lestari.html' },
                         { key: 'program', label: 'Program & Pelatihan', icon: 'bi-mortarboard-fill', href: basePath + 'admin/program.html' },
                         { key: 'peluang-bisnis', label: 'Peluang Bisnis B2B', icon: 'bi-briefcase-fill', href: basePath + 'admin/peluang-bisnis.html' },
-                        { key: 'wa-bot-simulator', label: 'WA Bot Simulator (AI)', icon: 'bi-whatsapp', href: basePath + 'admin/wa-bot-simulator.html' }
+                        // { key: 'wa-bot-simulator', label: 'WA Bot Simulator (AI)', icon: 'bi-whatsapp', href: basePath + 'admin/wa-bot-simulator.html' }
                     ]
                 }
             ];

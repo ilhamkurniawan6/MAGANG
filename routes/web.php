@@ -36,7 +36,7 @@ $halaman = [
     'admin/skor-lestari' => 'admin.skor-lestari',
     'admin/verifikasi-umkm' => 'admin.verifikasi-umkm',
     'admin/foto-kegiatan' => 'admin.foto-kegiatan',
-    'admin/wa-bot-simulator' => 'admin.wa-bot-simulator',
+    // 'admin/wa-bot-simulator' => 'admin.wa-bot-simulator',
 
     // Buyer
     'buyer/dashboard' => 'buyer.dashboard',

@@ -217,7 +217,7 @@ const ui = {
                         { key: 'program', label: 'Program & Pelatihan', icon: 'bi-mortarboard-fill', href: '/admin/program' },
                         { key: 'peluang-bisnis', label: 'Peluang Bisnis B2B', icon: 'bi-briefcase-fill', href: '/admin/peluang-bisnis' },
                         { key: 'foto-kegiatan', label: 'Foto Kegiatan', icon: 'bi-images', href: '/admin/foto-kegiatan' },
-                        { key: 'wa-bot-simulator', label: 'WA Bot Simulator (AI)', icon: 'bi-whatsapp', href: '/admin/wa-bot-simulator' }
+                        // { key: 'wa-bot-simulator', label: 'WA Bot Simulator (AI)', icon: 'bi-whatsapp', href: '/admin/wa-bot-simulator' }
                     ]
                 }
             ];
@@ -270,7 +270,7 @@ const ui = {
       <div class="sidebar-overlay" onclick="ui.toggleSidebar()"></div>
       <aside class="dashboard-sidebar">
         <a href="/" class="sidebar-brand">
-          <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" class="me-2 flex-shrink-0 shadow-sm" style="width: 40px; height: 40px; object-fit: contain; background: #ffffff; border-radius: 8px; padding: 3px;">
+          <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" class="me-2 shrink-0 shadow-sm" style="width: 40px; height: 40px; object-fit: contain; background: #ffffff; border-radius: 8px; padding: 3px;">
           <div>
             <div class="lh-1"><span>KADIN</span> Hub</div>
             <small style="font-size: 0.65rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.5);">KOTA YOGYAKARTA</small>
