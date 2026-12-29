@@ -10,8 +10,9 @@ use Illuminate\Http\UploadedFile;
 class UmkmService
 {
     public function __construct(
-        protected StorageService $storageService
-    ) {}
+    protected StorageService $storageService,
+    protected SkorLestariService $skorLestariService
+) {}
 
     /**
      * Dapatkan profil UMKM milik user yang sedang login
@@ -73,10 +74,20 @@ class UmkmService
             'disetujui' => Produk::where('umkm_id', $umkm->id)->where('status', 'disetujui')->count(),
             'ditolak' => Produk::where('umkm_id', $umkm->id)->where('status', 'ditolak')->count(),
         ];
+            $recentProduk = Produk::where('umkm_id', $umkm->id)
+            ->with('kategori')
+            ->latest()
+            ->take(5)
+            ->get();
 
-        return [
-            'umkm' => $umkm,
-            'produk_stats' => $produkStats,
-        ];
+        $skorLestari = $this->skorLestariService->hitungSkor($umkm);
+
+return [
+    'umkm' => $umkm,
+    'produk_stats' => $produkStats,
+    'recent_produk' => $recentProduk,
+    'skor_lestari' => $skorLestari['skor_akhir'],
+    'level_lestari' => $skorLestari['level'],
+];
     }
 }

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -125,7 +126,7 @@
             <div class="card-clean p-4 h-100 bg-light">
               <h5 class="fw-bold text-navy mb-2" style="font-size: 1rem;"><i class="bi bi-lightning-charge-fill text-warning me-1"></i> Akselerasi Fase 2</h5>
               <p class="small text-secondary mb-3">Optimalkan partisipasi ekosistem KADIN Kota Yogyakarta:</p>
-              
+
               <div class="d-flex flex-column gap-2">
                 <a href="/umkm/skor-lestari" class="p-3 bg-white rounded-3 border text-decoration-none text-dark d-flex align-items-center justify-content-between shadow-xs">
                   <div class="d-flex align-items-center gap-3">
@@ -161,6 +162,9 @@
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+
         <!-- Rekomendasi Program Berbasis AI (Fase 3) -->
         <div class="card-clean p-4 mb-4 border-start border-4 border-warning shadow-xs" id="aiRekomendasiSection" style="background: linear-gradient(135deg, #ffffff 0%, #fefcf3 100%);">
           <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
@@ -252,8 +256,8 @@
           }
 
           // Skor Lestari
-          document.getElementById('statSkorLestari').innerText = `${u.skor_lestari || 0} / 100`;
-          document.getElementById('statLestariLevel').innerHTML = ui.renderLestariBadge(u.level_lestari);
+          document.getElementById('statSkorLestari').innerText = `${d.skor_lestari || 0} / 100`;
+          document.getElementById('statLestariLevel').innerHTML = ui.renderLestariBadge(d.level_lestari);
 
           // Praktik ramah lingkungan
           const pContainer = document.getElementById('infoPraktikContainer');
@@ -333,21 +337,21 @@
           pTable.innerHTML = d.recent_produk.map(p => {
             const imgSrc = p.foto_produk ? (p.foto_url || p.foto_produk) : null;
             return `
-            <tr>
-              <td>
-                <div class="rounded bg-light border d-flex align-items-center justify-content-center overflow-hidden" style="width: 44px; height: 44px;">
-                  ${ui.renderProductImage(imgSrc, p.nama_produk, { width: 44, height: 44, iconClass: 'bi bi-image text-secondary' })}
-                </div>
-              </td>
-              <td class="fw-semibold text-navy">${ui.escapeHtml(p.nama_produk)}</td>
-              <td><span class="badge bg-light text-dark border">${p.kategori?.nama_kategori || '-'}</span></td>
-              <td class="fw-bold text-navy">${ui.formatRupiah(p.harga)}</td>
-              <td>${ui.renderBadge(p.status)}</td>
-              <td class="text-end">
-                <a href="/umkm/produk" class="btn btn-sm btn-kadin-outline py-1 px-2" style="font-size: 0.78rem;">Kelola</a>
-              </td>
-            </tr>
-          `;
+              <tr>
+                <td>
+                  <div class="rounded bg-light border d-flex align-items-center justify-content-center overflow-hidden" style="width: 44px; height: 44px;">
+                    ${ui.renderProductImage(imgSrc, p.nama_produk, { width: 44, height: 44, iconClass: 'bi bi-image text-secondary' })}
+                  </div>
+                </td>
+                <td class="fw-semibold text-navy">${ui.escapeHtml(p.nama_produk)}</td>
+                <td><span class="badge bg-light text-dark border">${p.kategori?.nama_kategori || '-'}</span></td>
+                <td class="fw-bold text-navy">${ui.formatRupiah(p.harga)}</td>
+                <td>${ui.renderBadge(p.status)}</td>
+                <td class="text-end">
+                  <a href="/umkm/produk" class="btn btn-sm btn-kadin-outline py-1 px-2" style="font-size: 0.78rem;">Kelola</a>
+                </td>
+              </tr>
+            `;
           }).join('');
         } else {
           pTable.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Belum ada produk yang ditambahkan.</td></tr>';
