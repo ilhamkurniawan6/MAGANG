@@ -69,7 +69,7 @@
           </div>
 
           <div class="card-clean p-4 bg-light">
-            <h2 class="h6 fw-bold text-navy mb-2"><i class="bi bi-shield-lock-fill text-gold-accessible me-1" aria-hidden="true"></i> Verifikasi KADIN Hub</h2>
+            <h2 class="h6 fw-bold text-navy mb-2"><i class="bi bi-shield-lock-fill text-gold-accessible me-1" aria-hidden="true"></i> Verifikasi MADIKA BRO</h2>
             <p class="small text-secondary mb-0">
               Profil ini telah divalidasi keabsahannya oleh KADIN Kota Yogyakarta. Transaksi didukung komunikasi langsung via kontak resmi.
             </p>

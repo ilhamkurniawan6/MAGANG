@@ -272,7 +272,7 @@ const ui = {
         <a href="/" class="sidebar-brand">
           <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" class="me-2 shrink-0 shadow-sm" style="width: 40px; height: 40px; object-fit: contain; background: #ffffff; border-radius: 8px; padding: 3px;">
           <div>
-            <div class="lh-1"><span>KADIN</span> Hub</div>
+            <div class="lh-1"><span>MADIKA</span></div>
             <small style="font-size: 0.65rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.5);">KOTA YOGYAKARTA</small>
           </div>
         </a>

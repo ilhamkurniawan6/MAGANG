@@ -200,7 +200,7 @@ const ui = {
         <a href="${basePath}index.html" class="sidebar-brand">
           <i class="bi bi-shield-shaded me-2 text-warning fs-4"></i>
           <div>
-            <div class="lh-1"><span>KADIN</span> Hub</div>
+            <div class="lh-1"><span>MADIKA</span></div>
             <small style="font-size: 0.65rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.5);">KOTA YOGYAKARTA</small>
           </div>
         </a>

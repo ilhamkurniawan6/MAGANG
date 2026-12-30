@@ -91,7 +91,7 @@ class PeluangBisnisService
             . "Balas HANYA dalam format JSON array: [{\"umkm_id\": number, \"skor_kecocokan\": number, \"alasan\": string}].";
 
         $messages = [
-            ['role' => 'system', 'content' => 'Anda adalah sistem AI Business Matchmaking KADIN Hub.'],
+            ['role' => 'system', 'content' => 'Anda adalah sistem AI Business Matchmaking MADIKA BRO.'],
             ['role' => 'user', 'content' => $prompt],
         ];
 
@@ -132,7 +132,7 @@ class PeluangBisnisService
                 $rekomendasiFinal[] = [
                     'umkm' => $umkm,
                     'skor_kecocokan' => $scoreEstimate,
-                    'alasan' => "UMKM terverifikasi dengan Skor Lestari {$skorLestari} ({$umkm->skor_lestari_level}) dan portofolio produk aktif di KADIN Hub.",
+                    'alasan' => "UMKM terverifikasi dengan Skor Lestari {$skorLestari} ({$umkm->skor_lestari_level}) dan portofolio produk aktif di MADIKA BRO.",
                 ];
             }
         }

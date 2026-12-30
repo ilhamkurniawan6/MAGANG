@@ -200,7 +200,7 @@
               </div>
 
               <div class="alert alert-info py-2 px-3 small mt-3 mb-0">
-                <i class="bi bi-info-circle-fill me-1"></i> Skor dihitung ulang otomatis setiap hari oleh sistem KADIN Hub.
+                <i class="bi bi-info-circle-fill me-1"></i> Skor dihitung ulang otomatis setiap hari oleh sistem MADIKA BRO.
               </div>
             </div>
           </div>

@@ -166,7 +166,7 @@
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header" style="background: linear-gradient(135deg, #0b1e38 0%, #173866 100%); color: #fff;">
-          <h5 class="modal-title fw-bold text-white"><i class="bi bi-stars text-warning me-2"></i>AI Business Matchmaking KADIN Hub</h5>
+          <h5 class="modal-title fw-bold text-white"><i class="bi bi-stars text-warning me-2"></i>AI Business Matchmaking MADIKA BRO</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4">

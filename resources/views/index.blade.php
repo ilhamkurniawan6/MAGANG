@@ -127,7 +127,7 @@
   <section class="py-5 bg-light border-top border-bottom" id="tentang">
     <div class="container">
       <div class="text-center mx-auto mb-5" style="max-width: 680px;">
-        <span class="section-kicker d-block">Alur KADIN Hub</span>
+        <span class="section-kicker d-block">Alur MADIKA BRO</span>
         <h2 class="h3 fw-bold text-navy">Bagaimana UMKM Bergabung?</h2>
         <p class="text-secondary">Proses terstruktur untuk memastikan mutu dan kredibilitas setiap mitra binaan KADIN.</p>
       </div>
