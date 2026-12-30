@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verifikasi UMKM - Administrator KADIN Hub</title>
+  <title>Verifikasi UMKM - Administrator MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -242,8 +242,8 @@
     async function submitVerifikasi(status) {
       if (!selectedUmkmId) return;
 
-      const confirmMsg = status === 'verified' 
-        ? 'Apakah Anda yakin ingin menyetujui (VERIFY) UMKM ini?' 
+      const confirmMsg = status === 'verified'
+        ? 'Apakah Anda yakin ingin menyetujui (VERIFY) UMKM ini?'
         : 'Apakah Anda yakin ingin menolak (REJECT) pendaftaran UMKM ini?';
 
       const verif = status === 'verified';

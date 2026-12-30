@@ -1,5 +1,5 @@
 /**
- * KADIN Digital Hub - Shared UI Components & Helpers
+ * MADIKA - Shared UI Components & Helpers
  * Mengelola komponen UI konsisten di semua halaman & dashboard
  */
 
@@ -289,7 +289,7 @@ const ui = {
 window.ui = ui;
 window.UI = ui;
 // ==========================================
-// WIDGET CHATBOT KADIN DIGITAL HUB (N8N + WA)
+// WIDGET CHATBOT MADIKA (N8N + WA)
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('kadin-chat-widget')) return;

@@ -1,6 +1,6 @@
-# Rangkuman Evaluasi PRD KADIN Digital Hub
+# Rangkuman Evaluasi PRD MADIKA
 
-**Dokumen yang dievaluasi:** PRD KADIN Digital Hub untuk UMKM Binaan, versi 1.0  
+**Dokumen yang dievaluasi:** PRD MADIKA untuk UMKM Binaan, versi 1.0  
 **Project:** `MAGANG`  
 **Tanggal evaluasi:** 21 Desember 2026
 

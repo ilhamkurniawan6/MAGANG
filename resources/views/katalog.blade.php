@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katalog Produk UMKM - KADIN Digital Hub</title>
+  <title>Katalog Produk UMKM - MADIKA</title>
   <meta name="description" content="Jelajahi produk-produk unggulan terkurasi dari UMKM Binaan KADIN Kota Yogyakarta.">
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -35,12 +35,12 @@
   <main class="py-5">
     <div class="container">
       <div class="row g-4">
-        
+
         <!-- Filter Sidebar -->
         <div class="col-lg-3">
           <div class="card-clean p-4 sticky-top" style="top: 90px;">
             <h2 class="h5 fw-bold mb-3 text-navy">Filter & Pencarian</h2>
-            
+
             <form id="filterForm">
               <div class="mb-3">
                 <label for="searchInput" class="form-label small fw-semibold text-secondary">Cari Produk / Usaha</label>
@@ -156,7 +156,7 @@
         });
 
         const res = await api.get(`/publik/katalog?${params.toString()}`);
-        
+
         const total = res.meta?.total !== undefined ? res.meta.total : (res.data ? res.data.length : 0);
         document.getElementById('totalCountBadge').innerHTML = `Menampilkan <strong>${total}</strong> produk disetujui`;
 

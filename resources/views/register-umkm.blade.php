@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pendaftaran Mandiri UMKM - KADIN Digital Hub</title>
+  <title>Pendaftaran Mandiri UMKM - MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -16,7 +16,7 @@
   <main class="container my-5">
     <div class="row justify-content-center">
       <div class="col-lg-8">
-        
+
         <div class="card-clean p-4 p-md-5 bg-white">
           <div class="border-bottom pb-3 mb-4">
             <span class="section-kicker d-block">Onboarding Tahap 1</span>
@@ -28,7 +28,7 @@
 
           <form id="registerForm">
             <h2 class="fw-bold text-navy mb-3 fs-6"><i class="bi bi-person-fill text-gold-accessible me-1" aria-hidden="true"></i> Data Akun Penanggung Jawab</h2>
-            
+
             <div class="row g-3 mb-4">
               <div class="col-md-6">
                 <label for="namaPemilik" class="form-label small fw-semibold text-secondary">Nama Lengkap Pemilik / PIC <span class="text-danger">*</span></label>
@@ -49,7 +49,7 @@
             </div>
 
             <h2 class="fw-bold text-navy mb-3 fs-6"><i class="bi bi-shop text-gold-accessible me-1" aria-hidden="true"></i> Informasi Legalitas Usaha</h2>
-            
+
             <div class="row g-3 mb-4">
               <div class="col-md-6">
                 <label for="namaUsaha" class="form-label small fw-semibold text-secondary">Nama Usaha / Merk Dagang <span class="text-danger">*</span></label>
@@ -144,7 +144,7 @@
         try {
           const res = await auth.registerUmkm(payload);
           ui.showAlert('Pendaftaran UMKM berhasil! Anda dapat langsung login untuk memantau status verifikasi.', 'success');
-          
+
           setTimeout(() => {
             window.location.href = '/login';
           }, 2000);

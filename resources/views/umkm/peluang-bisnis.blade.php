@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Peluang Bisnis B2B (RFQ) - UMKM Hub KADIN</title>
+  <title>Peluang Bisnis B2B (RFQ) - UMKM Hub MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -177,7 +177,7 @@
         const catRes = await api.get('/publik/kategori-produk');
         const categories = catRes.data || [];
         const katSelect = document.getElementById('filterKategori');
-        katSelect.innerHTML = '<option value="">Semua Sektor Kategori</option>' + 
+        katSelect.innerHTML = '<option value="">Semua Sektor Kategori</option>' +
           categories.map(c => `<option value="${c.id}">${c.nama_kategori}</option>`).join('');
       } catch (err) {
         console.error('Error load categories:', err);
@@ -212,8 +212,8 @@
 
         const filtered = allPeluang.filter(p => {
           const creatorName = (p.creator?.nama || p.creator?.name || '').toLowerCase();
-          const matchQuery = !query || 
-            p.judul.toLowerCase().includes(query) || 
+          const matchQuery = !query ||
+            p.judul.toLowerCase().includes(query) ||
             (p.deskripsi && p.deskripsi.toLowerCase().includes(query)) ||
             creatorName.includes(query);
 
@@ -254,7 +254,7 @@
             <div class="col-md-6 col-lg-4">
               <div class="card h-100 border rounded-3 shadow-xs bg-white d-flex flex-column hover-shadow transition">
                 <div class="p-4 d-flex flex-column flex-grow-1">
-                  
+
                   <div class="d-flex justify-content-between align-items-center mb-3">
                     <span class="badge bg-primary bg-opacity-10 text-primary fw-semibold px-2 py-1">
                       <i class="bi bi-tag-fill me-1"></i>${kategoriNama}
@@ -265,7 +265,7 @@
                   </div>
 
                   <h5 class="fw-bold text-navy mb-2" style="font-size: 1.05rem; line-height: 1.4;">${p.judul}</h5>
-                  
+
                   <div class="small text-muted mb-3 d-flex align-items-center gap-1">
                     <i class="bi bi-building text-warning"></i>
                     <span class="fw-semibold text-dark">${creatorDisplayName}</span>
@@ -292,9 +292,9 @@
                         <i class="bi bi-check-circle-fill"></i> Minat Sudah Dikirim
                       </button>
                     ` : `
-                      <button class="btn btn-kadin-gold btn-sm w-100 d-flex align-items-center justify-content-center gap-1 btn-ajukan-minat" 
-                              data-id="${p.id}" 
-                              data-judul="${p.judul.replace(/"/g, '&quot;')}" 
+                      <button class="btn btn-kadin-gold btn-sm w-100 d-flex align-items-center justify-content-center gap-1 btn-ajukan-minat"
+                              data-id="${p.id}"
+                              data-judul="${p.judul.replace(/"/g, '&quot;')}"
                               data-buyer="${creatorDisplayName.replace(/"/g, '&quot;')}">
                         <i class="bi bi-send-check"></i> Nyatakan Minat
                       </button>
@@ -323,7 +323,7 @@
       document.getElementById('searchInput').addEventListener('input', renderPeluangList);
       document.getElementById('filterKategori').addEventListener('change', renderPeluangList);
       document.getElementById('filterMinatStatus').addEventListener('change', renderPeluangList);
-      
+
       document.getElementById('btnResetFilter').addEventListener('click', () => {
         document.getElementById('searchInput').value = '';
         document.getElementById('filterKategori').value = '';

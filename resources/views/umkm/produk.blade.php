@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kelola Produk - UMKM KADIN Hub</title>
+  <title>Kelola Produk - UMKM MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -67,7 +67,7 @@
           </div>
           <div class="modal-body">
             <input type="hidden" id="editProdukId">
-            
+
             <div class="alert alert-info py-2 px-3 small mb-3">
               <i class="bi bi-info-circle-fill me-1"></i> Produk yang disimpan akan berstatus <strong>Menunggu Moderasi</strong> sampai disetujui oleh admin.
             </div>
@@ -124,7 +124,7 @@
         const katRes = await api.get('/publik/kategori-produk');
         kategoriList = katRes.data || [];
         const select = document.getElementById('kategoriProdukId');
-        select.innerHTML = '<option value="">Pilih Kategori...</option>' + 
+        select.innerHTML = '<option value="">Pilih Kategori...</option>' +
           kategoriList.map(k => `<option value="${k.id}">${k.nama_kategori}</option>`).join('');
       } catch (e) {
         console.warn('Error load kategori produk:', e);

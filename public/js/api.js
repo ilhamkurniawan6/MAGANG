@@ -1,5 +1,5 @@
 /**
- * KADIN Digital Hub - API Client
+ * MADIKA - API Client
  * Mengelola komunikasi HTTP ke Backend Laravel API dengan token Sanctum
  */
 

@@ -69,10 +69,10 @@ class WhatsappProdukController extends Controller
             ], 403);
         }
 
-        if (!$user->umkm) {
+        if ($user->umkm->status_verifikasi !== 'verified') {
             return response()->json([
                 'success' => false,
-                'message' => 'Akun belum memiliki profil UMKM.',
+                'message' => 'Profil UMKM Anda belum terverifikasi. Pengajuan produk melalui WhatsApp belum dapat dilakukan.',
             ], 403);
         }
 

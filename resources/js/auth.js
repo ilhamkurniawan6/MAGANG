@@ -1,5 +1,5 @@
 /**
- * KADIN Digital Hub - Auth Helper
+ * MADIKA - Auth Helper
  * Mengelola sesi autentikasi, pengecekan role & navigasi dashboard
  */
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil UMKM Binaan - KADIN Digital Hub</title>
+  <title>Profil UMKM Binaan - MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -52,7 +52,7 @@
   <main class="py-5">
     <div class="container">
       <div class="row g-4">
-        
+
         <div class="col-lg-4">
           <div class="card-clean p-4 mb-4">
             <h2 class="h5 fw-bold text-navy mb-3">Tentang Usaha</h2>
@@ -157,7 +157,7 @@
         // WA Direct
         let phone = u.kontak_wa ? u.kontak_wa.replace(/[^0-9]/g, '') : '';
         if (phone.startsWith('0')) phone = '62' + phone.substring(1);
-        const msg = encodeURIComponent(`Halo ${u.nama_usaha}, saya melihat profil usaha Anda di KADIN Digital Hub Yogyakarta.`);
+        const msg = encodeURIComponent(`Halo ${u.nama_usaha}, saya melihat profil usaha Anda di MADIKA Yogyakarta.`);
         document.getElementById('waDirectBtn').href = `https://wa.me/${phone}?text=${msg}`;
 
         // Render Produk

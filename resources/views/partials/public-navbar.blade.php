@@ -5,9 +5,9 @@
 <nav class="navbar navbar-expand-lg public-navbar sticky-top" aria-label="Navigasi utama">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-      <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" width="42" height="42" class="flex-shrink-0" style="width: 42px; height: 42px; object-fit: contain;">
+      <img src="/images/logo-kadin.jpg" alt="Logo KADIN Kota Yogyakarta" width="42" height="42" class="shrink-0" style="width: 42px; height: 42px; object-fit: contain;">
       <div>
-        <div class="fw-bold text-navy lh-1" style="font-size: 1.2rem; color: var(--kadin-navy);">KADIN DIGITAL HUB</div>
+        <div class="fw-bold text-navy lh-1" style="font-size: 1.2rem; color: var(--kadin-navy);">MADIKA</div>
         <small class="text-secondary" style="font-size: 0.72rem; letter-spacing: 0.05em;">KOTA YOGYAKARTA</small>
       </div>
     </a>

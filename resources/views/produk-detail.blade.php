@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Detail Produk - KADIN Digital Hub</title>
+  <title>Detail Produk - MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -56,7 +56,7 @@
           <!-- Card UMKM Pemilik -->
           <div class="card-clean p-4 border border-warning border-opacity-50 mb-4">
             <div class="d-flex align-items-start gap-3">
-              <div class="rounded-circle bg-navy text-white d-flex align-items-center justify-content-center fs-3 fw-bold flex-shrink-0" style="width: 56px; height: 56px; background-color: var(--kadin-navy);" id="umkmAvatar">
+              <div class="rounded-circle bg-navy text-white d-flex align-items-center justify-content-center fs-3 fw-bold shrink-0" style="width: 56px; height: 56px; background-color: var(--kadin-navy);" id="umkmAvatar">
                 U
               </div>
               <div class="flex-grow-1">
@@ -137,7 +137,7 @@
           if (phone.startsWith('0')) {
             phone = '62' + phone.substring(1);
           }
-          const msg = encodeURIComponent(`Halo ${p.umkm.nama_usaha}, saya tertarik dengan produk "${p.nama_produk}" yang terdaftar di KADIN Digital Hub Yogyakarta.`);
+          const msg = encodeURIComponent(`Halo ${p.umkm.nama_usaha}, saya tertarik dengan produk "${p.nama_produk}" yang terdaftar di MADIKA Yogyakarta.`);
           document.getElementById('waButton').href = `https://wa.me/${phone}?text=${msg}`;
         }
 

@@ -100,7 +100,7 @@ class AdminService
                 if ($status === 'verified') {
                     $pesan = "Halo *{$namaUsaha}*! 🌿\nSelamat, profil UMKM Anda telah berhasil *DIVERIFIKASI* oleh Tim KADIN DIY.\n\nKini Anda dapat mengelola produk, mengikuti program pembinaan, dan mengakses peluang kemitraan bisnis.";
                 } else {
-                    $pesan = "Halo *{$namaUsaha}*,\nMohon maaf, permohonan verifikasi profil UMKM Anda belum dapat disetujui saat ini. Silakan periksa kembali kelengkapan profil Anda di KADIN Digital Hub.";
+                    $pesan = "Halo *{$namaUsaha}*,\nMohon maaf, permohonan verifikasi profil UMKM Anda belum dapat disetujui saat ini. Silakan periksa kembali kelengkapan profil Anda di MADIKA.";
                 }
                 \App\Jobs\SendWhatsAppNotificationJob::dispatch($umkm->kontak_wa, $pesan);
             }

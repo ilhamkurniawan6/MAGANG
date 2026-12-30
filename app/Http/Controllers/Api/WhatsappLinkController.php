@@ -165,10 +165,16 @@ class WhatsappLinkController extends Controller
                             'used_at' => now(),
                         ]);
 
-                        return [
-                            'success' => true,
-                            'message' => 'Nomor WhatsApp ini sudah terhubung dengan akun Anda.',
-                        ];
+                        $user->load('umkm');
+
+                return [
+                    'success' => true,
+                    'message' => 'Nomor WhatsApp ini sudah terhubung dengan akun Anda.',
+                    'umkm' => [
+                        'nama_usaha' => $user->umkm?->nama_usaha,
+                        'status_verifikasi' => $user->umkm?->status_verifikasi,
+                    ],
+                ];
                     }
 
                     return [
@@ -192,9 +198,13 @@ class WhatsappLinkController extends Controller
                 }
 
                 // Hubungkan nomor ke akun pengguna.
+                // Hubungkan nomor ke akun pengguna.
                 $user->no_wa = $phone;
                 $user->wa_verified_at = now();
                 $user->save();
+
+                // Ambil profil UMKM yang terhubung dengan akun.
+                $user->load('umkm');
 
                 // Tandai kode sebagai sudah digunakan.
                 $linkCode->update([
@@ -202,9 +212,13 @@ class WhatsappLinkController extends Controller
                 ]);
 
                 return [
-                    'success' => true,
-                    'message' => 'Akun berhasil dihubungkan dengan WhatsApp.',
-                ];
+                'success' => true,
+                'message' => 'Akun berhasil dihubungkan dengan WhatsApp.',
+                'umkm' => [
+                    'nama_usaha' => $user->umkm?->nama_usaha,
+                    'status_verifikasi' => $user->umkm?->status_verifikasi,
+                ],
+            ];
                 });
             } catch (QueryException $e) {
                 // PostgreSQL: unique constraint violation.
@@ -220,7 +234,7 @@ class WhatsappLinkController extends Controller
 
                 throw $e;
             }
-            
+
         if (!$result['success']) {
             return response()->json([
                 'success' => false,
@@ -229,8 +243,9 @@ class WhatsappLinkController extends Controller
         }
 
         return response()->json([
-            'success' => true,
-            'message' => $result['message'],
+        'success' => true,
+        'message' => $result['message'],
+        'umkm' => $result['umkm'] ?? null,
         ]);
     }
 }

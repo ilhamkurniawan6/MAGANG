@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KADIN Digital Hub - Berdayakan UMKM Binaan Kota Yogyakarta</title>
+  <title>MADIKA - Berdayakan UMKM Binaan Kota Yogyakarta</title>
   <meta name="description" content="Platform resmi KADIN Kota Yogyakarta untuk kurasi, pembinaan, dan etalase digital produk unggulan UMKM binaan.">
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">

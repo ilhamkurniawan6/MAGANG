@@ -1,4 +1,4 @@
-# KADIN Digital Hub (Laravel)
+# MADIKA (Laravel)
 
 ## Menjalankan
 

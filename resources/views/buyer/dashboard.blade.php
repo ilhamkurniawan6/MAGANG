@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Mitra & Buyer - KADIN Digital Hub</title>
+  <title>Dashboard Mitra & Buyer - MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -109,7 +109,7 @@
             <div class="card-clean p-4 h-100 bg-light">
               <h5 class="fw-bold text-navy mb-2" style="font-size: 1rem;"><i class="bi bi-grid-fill text-warning me-1"></i> Jelajahi Ekosistem</h5>
               <p class="small text-secondary mb-3">Temukan UMKM terbaik dengan indeks keberlanjutan terverifikasi:</p>
-              
+
               <div class="d-flex flex-column gap-2">
                 <a href="/katalog" class="p-3 bg-white rounded-3 border text-decoration-none text-dark d-flex align-items-center justify-content-between shadow-xs">
                   <div class="d-flex align-items-center gap-3">

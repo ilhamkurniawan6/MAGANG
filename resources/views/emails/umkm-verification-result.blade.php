@@ -7,5 +7,5 @@
     <p>Anda kini dapat mengelola produk, mengikuti program pembinaan, dan mengakses peluang kemitraan bisnis.</p>
 @else
     <p>Mohon maaf, profil UMKM <strong>{{ $umkm->nama_usaha }}</strong> belum dapat disetujui saat ini.</p>
-    <p>Silakan periksa kembali kelengkapan profil Anda di KADIN Digital Hub.</p>
+    <p>Silakan periksa kembali kelengkapan profil Anda di MADIKA.</p>
 @endif

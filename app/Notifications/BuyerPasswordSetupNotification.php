@@ -28,7 +28,7 @@ class BuyerPasswordSetupNotification extends Notification
         $expiresInMinutes = config('auth.passwords.users.expire', 60);
 
         return (new MailMessage())
-            ->subject('Atur password akun KADIN Digital Hub')
+            ->subject('Atur password akun MADIKA')
             ->greeting("Halo {$notifiable->nama},")
             ->line('Akun Buyer Anda telah dibuat oleh Admin KADIN.')
             ->line('Gunakan tombol di bawah untuk menetapkan password sebelum masuk.')

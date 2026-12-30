@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kelola Pengadaan (RFQ) - Buyer Hub KADIN</title>
+  <title>Kelola Pengadaan (RFQ) - Buyer MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -211,7 +211,7 @@
         const catRes = await api.get('/publik/kategori-produk');
         const categories = catRes.data || [];
         const katSelect = document.getElementById('rfqKategori');
-        katSelect.innerHTML = '<option value="">Pilih Kategori...</option>' + 
+        katSelect.innerHTML = '<option value="">Pilih Kategori...</option>' +
           categories.map(c => `<option value="${c.id}">${c.nama_kategori}</option>`).join('');
       } catch (err) {
         console.error('Error load categories:', err);
@@ -281,7 +281,7 @@
 
             document.getElementById('viewRfqJudul').innerText = item.judul;
             document.getElementById('viewRfqSub').innerText = `Target Sektor: ${item.kategori?.nama_kategori || 'Semua'} | Volume: ${item.target_volume || '-'}`;
-            
+
             modalPeminat.show();
             await loadPeminatList(item.id, item.judul);
           });
@@ -351,7 +351,7 @@
                 const u = r.umkm || {};
                 const cleanWa = (u.kontak_wa || '').replace(/[^0-9]/g, '');
                 const buyerCompany = user?.buyer?.nama_perusahaan || user?.nama || 'Mitra Buyer';
-                const waMessage = encodeURIComponent(`Halo ${u.nama_usaha}, kami dari ${buyerCompany} tertarik untuk bermitra terkait kebutuhan pengadaan "${judul}" di KADIN Digital Hub.`);
+                const waMessage = encodeURIComponent(`Halo ${u.nama_usaha}, kami dari ${buyerCompany} tertarik untuk bermitra terkait kebutuhan pengadaan "${judul}" di MADIKA.`);
                 const waLink = `https://wa.me/${cleanWa}?text=${waMessage}`;
                 const matchScore = r.skor_kecocokan || 8;
                 const matchPct = Math.min(100, Math.round(matchScore * 10));
@@ -423,7 +423,7 @@
             const praktiks = Array.isArray(umkm.praktik_ramah_lingkungan) ? umkm.praktik_ramah_lingkungan : [];
             const cleanWa = (umkm.kontak_wa || '').replace(/[^0-9]/g, '');
             const buyerCompanyName = user?.buyer?.nama_perusahaan || user?.nama || 'Mitra Buyer';
-            const waMessage = encodeURIComponent(`Halo ${umkm.nama_usaha}, kami dari ${buyerCompanyName} berminat menindaklanjuti penawaran Anda terkait kebutuhan pengadaan "${judul}" di KADIN Digital Hub.`);
+            const waMessage = encodeURIComponent(`Halo ${umkm.nama_usaha}, kami dari ${buyerCompanyName} berminat menindaklanjuti penawaran Anda terkait kebutuhan pengadaan "${judul}" di MADIKA.`);
             const waLink = `https://wa.me/${cleanWa}?text=${waMessage}`;
 
             return `

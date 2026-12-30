@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Skor KADIN Lestari - UMKM Hub</title>
+  <title>Skor KADIN Lestari - UMKM MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -183,7 +183,7 @@
           <div class="col-lg-5">
             <div class="card-clean p-4 bg-light h-100">
               <h6 class="fw-bold text-navy mb-3">Tingkatan Skor KADIN Lestari</h6>
-              
+
               <div class="d-flex align-items-start gap-2 mb-3 pb-2 border-bottom">
                 <span class="badge-lestari badge-lestari-gold" style="font-size: 0.72rem;">Gold (80-100)</span>
                 <p class="small text-secondary mb-0">Prioritas utama promosi di etalase katalog B2B dan kemitraan pengadaan korporat.</p>

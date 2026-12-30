@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moderasi Produk - Administrator KADIN Hub</title>
+  <title>Moderasi Produk - Administrator MADIKA</title>
   @include('partials.favicon')
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -221,7 +221,7 @@
               <div class="mb-2">${ui.renderBadge(p.status)}</div>
               <h4 class="fw-bold text-navy mb-1">${ui.escapeHtml(p.nama_produk)}</h4>
               <div class="h5 fw-bold text-gold-accessible mb-3">${ui.formatRupiah(p.harga)}</div>
-              
+
               <div class="small text-secondary mb-1">Kategori: <strong>${ui.escapeHtml(p.kategori?.nama_kategori || '-')}</strong></div>
               <div class="small text-secondary mb-3">UMKM: <strong>${ui.escapeHtml(p.umkm?.nama_usaha || '-')}</strong> (${ui.escapeHtml(p.umkm?.kontak_wa || '-')})</div>
 
@@ -239,8 +239,8 @@
     async function submitModerasi(status) {
       if (!selectedProdukId) return;
 
-      const confirmMsg = status === 'disetujui' 
-        ? 'Apakah Anda yakin ingin menyetujui produk ini agar tayang di etalase publik?' 
+      const confirmMsg = status === 'disetujui'
+        ? 'Apakah Anda yakin ingin menyetujui produk ini agar tayang di etalase publik?'
         : 'Apakah Anda yakin ingin menolak pengajuan produk ini?';
 
       const setuju = status === 'disetujui';

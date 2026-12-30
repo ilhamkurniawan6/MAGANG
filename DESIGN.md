@@ -1,4 +1,4 @@
-# DESIGN.md — KADIN Digital Hub Kota Yogyakarta
+# DESIGN.md — MADIKA Kota Yogyakarta
 
 Reading this as: public UMKM curation hub and B2B directory for Yogyakarta MSMEs, buyers, and KADIN administrators, in a civic-institutional editorial style, dial ENERGY 2 / RHYTHM 2 / MOTION 1.
 
@@ -6,7 +6,7 @@ Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
 
 ## Brand Identity & Direction
 
-KADIN Digital Hub is the official curation, coaching, and product showcase portal of Kamar Dagang dan Industri (KADIN) Kota Yogyakarta. The visual tone balances institutional credibility (formal navy anchor, clear hierarchy, verified status signals) with warm local commerce (accessible gold accents and real activity photography).
+MADIKA is the official curation, coaching, and product showcase portal of Kamar Dagang dan Industri (KADIN) Kota Yogyakarta. The visual tone balances institutional credibility (formal navy anchor, clear hierarchy, verified status signals) with warm local commerce (accessible gold accents and real activity photography).
 
 ## Color Palette (R-29)
 

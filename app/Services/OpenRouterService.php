@@ -38,7 +38,7 @@ class OpenRouterService
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer ' . $this->apiKey,
                 'HTTP-Referer' => 'https://kadin-diy.or.id',
-                'X-Title' => 'KADIN Digital Hub',
+                'X-Title' => 'MADIKA',
                 'Content-Type' => 'application/json',
             ])->timeout(20)->post($this->baseUrl . '/chat/completions', [
                 'model' => $chosenModel,
