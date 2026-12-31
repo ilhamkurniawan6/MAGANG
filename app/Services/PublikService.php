@@ -35,6 +35,14 @@ class PublikService
     }
 
     /**
+     * Hitung total UMKM yang telah terverifikasi
+     */
+    public function getTotalUmkmTerverifikasi(): int
+    {
+        return Umkm::where('status_verifikasi', 'verified')->count();
+    }
+
+    /**
      * Dapatkan katalog produk publik (Hanya produk disetujui & UMKM terverifikasi)
      */
     public function getKatalog(array $filters = []): LengthAwarePaginator

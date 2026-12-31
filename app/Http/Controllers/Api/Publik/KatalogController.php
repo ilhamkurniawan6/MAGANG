@@ -32,10 +32,12 @@ class KatalogController extends Controller
     public function kategoriProduk(): JsonResponse
     {
         $data = $this->publikService->getKategoriProduk();
+        $totalUmkm = $this->publikService->getTotalUmkmTerverifikasi();
 
         return response()->json([
             'success' => true,
             'data' => $data,
+            'total_umkm' => $totalUmkm,
         ]);
     }
 

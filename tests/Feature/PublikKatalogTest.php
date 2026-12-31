@@ -94,4 +94,15 @@ class PublikKatalogTest extends TestCase
                 ],
             ]);
     }
+
+    public function test_public_kategori_produk_includes_verified_umkm_count(): void
+    {
+        $expectedVerifiedCount = Umkm::where('status_verifikasi', 'verified')->count();
+
+        $response = $this->getJson('/api/publik/kategori-produk');
+
+        $response->assertStatus(200)
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('total_umkm', $expectedVerifiedCount);
+    }
 }
